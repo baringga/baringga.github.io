@@ -1,336 +1,2263 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Baringga Aurico De Erwada_502622113_PWEB_D</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baringga Aurico De Erwada | Systems, Software & Strategy</title>
+  <meta name="description" content="Personal portfolio of Baringga Aurico De Erwada. Information Systems graduate from ITS working across software engineering, ERP systems, product strategy, data analytics, and service operations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #ECE8DF;
+      --ink: #141413;
+      --ink-muted: #57534E;
+      --ink-faint: #8C867B;
+      --line: #DCD7CC;
+      --line-strong: #B8B1A2;
+      --accent: #C84B31;
+      --accent-soft: rgba(200, 75, 49, 0.10);
+      --forest: #1B5E42;
+      --forest-soft: rgba(27, 94, 66, 0.10);
+      --shadow-editorial: 0 18px 45px -24px rgba(20, 20, 19, 0.18);
+    }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    html.dark {
+      --bg: #0E0E0D;
+      --surface: #161614;
+      --surface-alt: #1F1F1C;
+      --ink: #F2EFE9;
+      --ink-muted: #A6A196;
+      --ink-faint: #757067;
+      --line: #292824;
+      --line-strong: #44423B;
+      --accent: #E25E42;
+      --accent-soft: rgba(226, 94, 66, 0.14);
+      --forest: #34D399;
+      --forest-soft: rgba(52, 211, 153, 0.12);
+      --shadow-editorial: 0 22px 55px -24px rgba(0, 0, 0, 0.65);
+    }
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-  <script>     
-    function Send() {
-        var email = document.getElementById('email');
-        if (email.value == ""){
-                alert('Email must be filled in!');
-                return false;
-        }else if (namee.value == ""){
-                alert('Name must be filled in!');
-                return false;
-        }else if (message.value == ""){
-                alert('Message must be filled in!');
-                return false;
-        }else{
-            alert('Message successfully sent.');
-        }
-      }
-  </script>
+    .font-display {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .bg-canvas { background-color: var(--bg); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-surface-alt { background-color: var(--surface-alt); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--ink-muted); }
+    .text-faint { color: var(--ink-faint); }
+    .border-hairline { border-color: var(--line); }
+    .border-strong { border-color: var(--line-strong); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .text-forest { color: var(--forest); }
+    .bg-forest-soft { background-color: var(--forest-soft); }
+
+    /* Architectural subtle paper grid */
+    .editorial-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      background-position: top center;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: var(--accent);
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+
+    /* Portrait frame subtle architectural sheen */
+    .portrait-frame {
+      box-shadow: var(--shadow-editorial);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portrait-frame:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Interactive project card */
+    .project-card {
+      transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .project-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    /* Focus lens highlight */
+    .pillar-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .pillar-dimmed {
+      opacity: 0.42;
+    }
+    .pillar-focused {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* Active skill highlight */
+    .skill-chip {
+      transition: all 0.16s ease;
+    }
+    .skill-chip.active {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Drawer & Modal transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .cmd-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .cmd-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Toast */
+    #toast {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Status pulse */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .status-pulse {
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
+<body class="min-h-screen selection:bg-[#C84B31] selection:text-white">
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<body>
-
-  <!-- Header -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex justify-content-between align-items-center">
-
-      <div class="logo">
-        <h1><a href="#hero">Pemrograman Web D</a></h1>
-      </div>
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="active" href="#heroPage">Home</a></li>
-          <li><a href="#AboutPage">About</a></li>
-          <li><a href="#SelfDevelopmentPage">Self-Development</a></li>
-          <li><a href="#PortofolioPage">Portofolio</a></li>
-          <li><a href="#ContactPage">Contact Me</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-    </div>
-  </header><!-- End Header -->
-
-  <!-- Hero Section -->
-<section class="hero-section" id="heroPage">
-  <div class="wave">
-    <svg width="100%" height="355px" viewBox="0 0 1920 355" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-      <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="Apple-TV" transform="translate(0.000000, -402.000000)" fill="#FFFFFF">
-          <path d="M0,439.134243 C175.04074,464.89273 327.944386,477.771974 458.710937,477.771974 C654.860765,477.771974 870.645295,442.632362 1205.9828,410.192501 C1429.54114,388.565926 1667.54687,411.092417 1920,477.771974 L1920,757 L1017.15166,757 L0,757 L0,439.134243 Z" id="Path"></path>
-        </g>
-      </g>
-    </svg>
-  </div>
-
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-12 hero-text-image">
-        <div class="row">
-          <div class="col-lg-8 text-center text-lg-start">
-            <h1 data-aos="fade-right">Baringga Aurico De Erwada</h1>
-            <p class="mb-5" data-aos="fade-right" data-aos-delay="100">Hi! I am currently studying at the Sepuluh Nopember Institute of Technology</p>
-            <p data-aos="fade-right" data-aos-delay="200" data-aos-offset="-500"><a href="#AboutPage" class="btn btn-outline-white">Know Me!</a></p>
-          </div>
-          <div class="col-lg-4 iphone-wrap">
-            <img src="assets/img/foto.png" alt="Image" class="phone-2" data-aos="fade-right" data-aos-delay="200"> <br><br><br><br><br><br><br><br><br>
-          </div>
+  <!-- Top Utility Header -->
+  <header class="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#top" class="font-display font-bold text-lg tracking-tight text-ink flex items-center gap-1.5 shrink-0">
+          <span>BARINGGA</span><span class="text-accent">.</span>
+        </a>
+        <div class="hidden xl:flex items-center gap-2 pl-4 border-l border-hairline font-mono-tech text-[11px] text-faint">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-forest status-pulse"></span>
+          <span>JKT</span>
+          <span id="live-clock">--:-- WIB</span>
         </div>
       </div>
-    </div>
-  </div>
-</section><!-- End Hero -->
 
-<br>
-<br>
-<br>
-<br>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted" aria-label="Primary navigation">
+        <a href="#disciplines" class="hover:text-ink transition-colors" data-i18n="nav_disciplines">Disciplines</a>
+        <a href="#experience" class="hover:text-ink transition-colors" data-i18n="nav_experience">Experience</a>
+        <a href="#projects" class="hover:text-ink transition-colors" data-i18n="nav_projects">Archive</a>
+        <a href="#research" class="hover:text-ink transition-colors" data-i18n="nav_research">Publications</a>
+        <a href="#credentials" class="hover:text-ink transition-colors" data-i18n="nav_credentials">Credentials</a>
+        <a href="#contact" class="hover:text-ink transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
 
-<!-- About Section -->
-<section class="section pb-0" id="AboutPage">
-  <div class="container">
-  <div class="row justify-content-center text-center mb-5" >
-    <div class="col-md-5" data-aos="fade-up">
-      <h2 class="section-heading" >About Me</h2>
-    </div>
-    </div>
-      <div class="row align-items-center">
-        <div class="col-md-4 me-auto">
-          <h2 class="mb-4">About Me</h2>
-          <p class="mb-4 text-justify">Baringga Aurico De Erwada (19 years old) is an undergraduate student of the Information Systems Department of Institut Teknologi Sepuluh Nopember 2022. An excellent relationship builder with a track record of Educational History, organizations, committees, and internship experiences. I always ready for learning new things and facing new challenges. I also determined to upgrade my knowledge and my soft skills during my study in ITS. With a supportive family background, I’ve grown into a strong, optimistic, empathetic and adaptable person in a new environment.</p>
-          <p><a href="#SkillsPage">Read More</a></p>
-        </div>
-        <div class="col-md-6" data-aos="fade-left">
-          <img src="assets/img/foto2.jpg" alt="Image" class="img-fluid">
-        </div>
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="cmd-open-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-hairline bg-surface hover:border-strong text-xs text-muted hover:text-ink transition-colors" title="Command Palette (Ctrl+K)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span data-i18n="cmd_btn">Index</span>
+          <kbd class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-surface-alt text-faint">Ctrl K</kbd>
+        </button>
+
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-md border border-hairline bg-surface hover:border-strong font-mono-tech text-xs font-medium text-ink transition-colors" aria-label="Switch language">
+          EN / ID
+        </button>
+
+        <button id="theme-toggle" type="button" class="p-2 rounded-md border border-hairline bg-surface hover:border-strong text-ink transition-colors" aria-label="Toggle color theme">
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-md border border-hairline bg-surface text-ink" aria-label="Open menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+        </button>
       </div>
     </div>
-  </div>
 
-</section>
-
-  <main id="main">
-
-    <!-- Selfdev Section -->
-    <section class="section" id="SelfDevelopmentPage">
-      <div class="container">
-
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col-md-5" data-aos="fade-up">
-            <h2 class="section-heading">Self-Development</h2>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-building-fill"></i>
-              </div>
-              <h3 class="mb-3">Campus</h3>
-              <p>I'm an undergraduate student of the information System Departmen batch 2022</p>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-clipboard-check"></i>
-              </div>
-              <h3 class="mb-3">Experiences</h3>
-              <p>Intern Staff of Business Development KAMI Foundation</p>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-folder"></i>
-              </div>
-              <h3 class="mb-3">Organizations</h3>
-              <p>Staff of Sosmas BEM ITS</p>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-battery "></i>
-              </div>
-              <h3 class="mb-3">Committees</h3>
-              <p>Information System Expo ITS</p>
-            </div>
-          </div>
-        
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-chat-left-text-fill"></i>
-              </div>
-              <h3 class="mb-3">Skills</h3>
-              <p>I'm adaptive, communicative, and have a leadership </p>
-            </div>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-            <div class="feature-1 text-center">
-              <div class="wrap-icon icon-1">
-                <i class="bi bi-bar-chart-fill"></i>
-              </div>
-              <h3 class="mb-3">Achievements</h3>
-              <p>Awardee of Program Beasiswa Santri Berprestasi from Ministry of Religious Affair </p>
-            </div>
-          </div>
-        </div>
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-surface px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#disciplines" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_disciplines">Disciplines</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_experience">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_projects">Archive</a>
+        <a href="#research" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_research">Publications</a>
+        <a href="#credentials" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_credentials">Credentials</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-md hover:bg-surface-alt text-ink" data-i18n="nav_contact">Contact</a>
       </div>
-    </section>
+    </div>
+  </header>
 
-        <!-- Portofolio Section -->
-    <section class="section" id="PortofolioPage">
-      <div class="container">
-        <div class="row justify-content-center text-center mb-5" id="portofolio">
-          <div class="col-md-5" data-aos="fade-up">
-            <h2 class="section-heading">My Portofolio</h2>
-          </div>
-        </div>
+  <main id="top">
+    <!-- HERO: Asymmetric Editorial Spread -->
+    <section class="relative border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-8 space-y-7">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-tech text-xs uppercase tracking-wider text-faint">
+              <span class="inline-flex items-center gap-2 text-forest font-medium">
+                <span class="w-2 h-2 rounded-full bg-forest status-pulse"></span>
+                <span data-i18n="hero_status">Jakarta, Indonesia · Available for Full-Time & Consulting</span>
+              </span>
+              <span class="hidden sm:inline">/</span>
+              <span>S.Kom, ITS Surabaya</span>
+            </div>
 
-        <div class="row  justify-content-center text-center mb-5">
-          <div class="col-md-3">
-            <div class="step">
-              <span class="number">01</span>
-              <h3>Profile Poster</h3>
-              <img src="assets/img/Portofolio1.png" alt="Image" class="img-fluid" data-aos="fade-right" data-aos-delay="200"> 
+            <div>
+              <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[0.98] tracking-tight text-ink">
+                Baringga Aurico
+                <span class="block font-serif-editorial italic font-normal text-5xl sm:text-7xl lg:text-[4.9rem] text-accent mt-1">
+                  De Erwada
+                </span>
+              </h1>
+            </div>
+
+            <p class="text-base sm:text-lg lg:text-xl leading-relaxed text-muted max-w-2xl" data-i18n="hero_bio">
+              Information Systems graduate from Institut Teknologi Sepuluh Nopember (ITS) working at the intersection of software engineering, enterprise ERP implementation, digital product strategy, data analytics, and service operations. I build production web and mobile systems, structure business workflows, and turn operational bottlenecks into measurable output.
+            </p>
+
+            <!-- Primary Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-md bg-ink text-canvas text-sm font-semibold hover:opacity-90 transition-opacity" style="background-color: var(--ink); color: var(--bg);">
+                <span data-i18n="hero_cta_work">Explore 10 Case Studies</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-strong bg-surface hover:border-ink text-sm font-semibold text-ink transition-colors">
+                <span data-i18n="hero_cta_contact">Get in Touch</span>
+              </a>
+              <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-hairline hover:border-strong font-mono-tech text-xs text-muted hover:text-ink transition-colors">
+                <span>baringgaau@gmail.com</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+
+            <!-- Interactive Discipline Focus Lens -->
+            <div class="pt-5 border-t border-hairline">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-[11px] uppercase tracking-widest text-faint" data-i18n="lens_label">Perspective Lens (Filter My Profile)</span>
+                <span id="lens-active-tag" class="font-mono-tech text-[11px] text-accent">ALL DISCIPLINES</span>
+              </div>
+              <div id="lens-controls" class="flex flex-wrap gap-2">
+                <button type="button" data-lens="all" class="lens-btn px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" data-i18n="lens_all">All Disciplines</button>
+                <button type="button" data-lens="engineering" class="lens-btn px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" data-i18n="lens_eng">Software & Systems</button>
+                <button type="button" data-lens="erp" class="lens-btn px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" data-i18n="lens_erp">ERP & Operations</button>
+                <button type="button" data-lens="product" class="lens-btn px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" data-i18n="lens_prod">Product, Business & Data</button>
+                <button type="button" data-lens="research" class="lens-btn px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" data-i18n="lens_res">Research, UX & Leadership</button>
+              </div>
+              <p id="lens-summary" class="mt-3 text-sm text-muted leading-relaxed bg-surface-alt/70 border-l-2 border-[#C84B31] pl-3.5 py-2 rounded-r-md"></p>
             </div>
           </div>
-          <div class="col-md-3">
-            <div class="step">
-              <span class="number">02</span>
-              <h3>Infographic</h3>
-              <img src="assets/img/Portofolio2.png" alt="Image" class="img-fluid" data-aos="fade-right" data-aos-delay="200"> 
-            </div>
-          </div>
-          <div class="col-md-3">
-            <div class="step">
-              <span class="number">03</span>
-              <h3>Creative CV</h3>
-              <img src="assets/img/Portofolio3.png" alt="Image" class="img-fluid" data-aos="fade-right" data-aos-delay="200"> 
+
+          <!-- Right Editorial Portrait & Dossier Card -->
+          <div class="lg:col-span-4">
+            <div class="portrait-frame bg-surface border border-hairline rounded-lg overflow-hidden">
+              <div class="p-3 border-b border-hairline flex items-center justify-between font-mono-tech text-[11px] text-faint">
+                <span>DOSSIER / 2026</span>
+                <span>ITS · PBSB LPDP</span>
+              </div>
+              <div class="p-4 bg-surface-alt/40">
+                <div class="aspect-square w-full overflow-hidden rounded-md border border-hairline bg-surface-alt">
+                  <img
+                    src="data:image/jpeg;base64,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"
+                    alt="Portrait of Baringga Aurico De Erwada"
+                    class="w-full h-full object-cover object-top max-w-full"
+                  >
+                </div>
+              </div>
+              <div class="grid grid-cols-2 divide-x divide-y divide-hairline border-t border-hairline text-left">
+                <div class="p-3.5">
+                  <div class="font-display font-bold text-xl text-ink">3.51<span class="text-xs font-normal text-faint">/4.00</span></div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint mt-0.5" data-i18n="stat_gpa">ITS GPA (145 SKS)</div>
+                </div>
+                <div class="p-3.5">
+                  <div class="font-display font-bold text-xl text-ink">10+</div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint mt-0.5" data-i18n="stat_builds">Shipped Projects</div>
+                </div>
+                <div class="p-3.5">
+                  <div class="font-display font-bold text-xl text-ink">3 + 1</div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint mt-0.5" data-i18n="stat_pubs">Papers & HAKI IP</div>
+                </div>
+                <div class="p-3.5">
+                  <div class="font-display font-bold text-xl text-ink">4</div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint mt-0.5" data-i18n="stat_roles">Industry Roles</div>
+                </div>
+              </div>
+              <div class="px-4 py-3 border-t border-hairline bg-surface flex items-center justify-between text-xs">
+                <span class="text-muted truncate" data-i18n="hero_current_role">Now: Service Ops Intern @ MyRobin.id</span>
+                <a href="https://linkedin.com/in/baringgaau" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-accent hover:underline shrink-0 ml-2">LinkedIn ↗</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-        <!-- contactPage-->
-    <section class="section" id="ContactPage">
-      <div class="container">
-        <div class="row mb-5 align-items-end">
-          <div class="col-md-6" data-aos="fade-up">
-            <h2><b>Contact Form</b></h2>
-            <p class="mb-0">Give your suggestions and criticism</p>
+    <!-- SECTION 01: MULTIDISCIPLINARY CAPABILITIES & INTERACTIVE SKILL EXPLORER -->
+    <section id="disciplines" class="border-b border-hairline py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">01 / CAPABILITIES</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink" data-i18n="sec_cap_title">Four Disciplines, One Integrated Practice</h2>
           </div>
-    
-          </div>
-            <div class="row">
-              <div class="col-md-4 ms-auto order-2" data-aos="fade-up">
-                <ul class="list-unstyled">
-                  <li class="mb-3">
-                    <strong class="d-block mb-1">Address</strong>
-                    <span>Jl. Arief Rahman Hakim No.9, Keputih, Kec. Sukolilo, Surabaya, Jawa Timur 60111</span>
-                  </li>
-                  <li class="mb-3">
-                    <strong class="d-block mb-1">Phone</strong>
-                    <span>+6285850787836</span>
-                  </li>
-                  <li class="mb-3">
-                    <strong class="d-block mb-1">Email</strong>
-                    <span>baringgaau@gmail.com</span>
-                  </li>
-                </ul>
-              </div>
-    
-              <div class="col-md-6 mb-5 mb-md-0" data-aos="fade-up">
-                <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-    
-                  <div class="row">
-                    <div class="col-md-6 form-group">
-                      <label for="name">Name</label>
-                      <input type="text" id="namee" name="name" class="form-control" id="name" required>
-                    </div>
-                    <div class="col-md-6 form-group mt-3 mt-md-0">
-                      <label for="name">Email</label>
-                      <input type="email" id="email" class="form-control" name="email" id="email" required>
-                    </div>
-                    <div class="col-md-12 form-group mt-3">
-                      <label for="name">Subject</label>
-                      <input type="text" class="form-control" name="subject" id="subject" required>
-                    </div>
-                    <div class="col-md-12 form-group mt-3">
-                      <label for="name">Message</label>
-                      <textarea id="message" class="form-control" name="message" required></textarea>
-                    </div>
-    
-                    <div class="col-md-12 mb-3">
-                      <div class="loading">Loading</div>
-                      <div class="error-message"></div>
-                      <div class="sent-message">Your message has been sent. Thank you!</div>
-                    </div>
-    
-                    <div class="col-md-6 form-group">
-                      <input type="button" class="btn btn-primary d-block w-100" value="Send Message" onclick="Send();">
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </section>
-
-  <!-- ======= Footer ======= -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="row justify-content-center text-center mb-5">
-        <div class="col-md-4 mb-4 mb-md-0">
-          <p><h3><b>My Social Media</b></h3>
-          <p>Come connect with me!</p>
-          <p class="social">
-            <a href="https://www.instagram.com/baringgaau/"><span class="bi bi-instagram"></span></a>
-            <a href="https://www.linkedin.com/in/baringgaau/"><span class="bi bi-linkedin"></span></a>
-            <a href="#"><span class="bi bi-twitter"></span></a>
-            <a href="#"><span class="bi bi-facebook"></span></a>
-            <a href="#"><span class="bi bi-tiktok"></span></a>
-            <a href="#"><span class="bi bi-youtube"></span></a>
+          <p class="text-sm text-muted max-w-md" data-i18n="sec_cap_sub">
+            Click any skill tag below to trace exactly where I have applied it across production systems, enterprise rollouts, and research.
           </p>
-          <div class="row justify-content-center text-center">
-            <div class="col-md-7">
-              <p class="copyright">&copy;Baringga Aurico De Erwada</p>
-              <div class="credits">
-                Designed by <a href="https://www.instagram.com/baringgaau/">@baringgaau</a>
+        </div>
+
+        <!-- 4 Architectural Pillars -->
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal"></div>
+
+        <!-- Live Skill Trace Banner -->
+        <div id="skill-trace-box" class="hidden mt-6 p-5 rounded-lg border border-strong bg-surface">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono-tech text-[11px] uppercase tracking-widest text-accent" data-i18n="trace_label">Verified Evidence For</span>
+              <span id="trace-skill-name" class="font-display font-bold text-base text-ink"></span>
+            </div>
+            <button id="trace-clear-btn" type="button" class="font-mono-tech text-xs text-muted hover:text-ink underline" data-i18n="trace_clear">Clear filter</button>
+          </div>
+          <div id="trace-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: EXPERIENCE MASTER-DETAIL DOSSIER -->
+    <section id="experience" class="border-b border-hairline py-16 lg:py-24 bg-surface/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">02 / EXPERIENCE</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink" data-i18n="sec_exp_title">Career & Industry Track Record</h2>
+          </div>
+          <p class="text-sm text-muted max-w-md" data-i18n="sec_exp_sub">
+            From high-volume SLA service operations and Odoo ERP customization to Power BI analytics and vendor negotiation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal">
+          <!-- Left Rail -->
+          <div id="exp-rail" class="lg:col-span-5 space-y-2.5"></div>
+          <!-- Right Detail Dossier -->
+          <div id="exp-detail" class="lg:col-span-7 bg-surface border border-hairline rounded-lg p-6 sm:p-8 shadow-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SELECTED WORKS & COMPLETE 10-PROJECT ARCHIVE -->
+    <section id="projects" class="border-b border-hairline py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">03 / SELECTED ARCHIVE</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink" data-i18n="sec_proj_title">Projects, Systems & Case Studies</h2>
+          </div>
+          <!-- Search & View Switcher -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 sm:flex-initial">
+              <svg class="w-4 h-4 text-faint absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="project-search" type="text" placeholder="Search React, Laravel, Odoo, UX..." class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-md border border-hairline bg-surface text-sm text-ink placeholder:text-faint focus:outline-none focus:border-ink">
+            </div>
+            <div class="inline-flex rounded-md border border-hairline bg-surface p-0.5">
+              <button id="view-grid-btn" type="button" class="px-2.5 py-1.5 rounded text-xs font-mono-tech transition-colors" aria-label="Grid view">GRID</button>
+              <button id="view-list-btn" type="button" class="px-2.5 py-1.5 rounded text-xs font-mono-tech transition-colors" aria-label="List view">INDEX</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8 reveal">
+          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+          <div id="project-count" class="font-mono-tech text-xs text-faint"></div>
+        </div>
+
+        <!-- Projects Container -->
+        <div id="projects-container" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PUBLICATIONS, INTELLECTUAL PROPERTY & RESEARCH -->
+    <section id="research" class="border-b border-hairline py-16 lg:py-24 bg-surface/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">04 / RESEARCH & IP</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink" data-i18n="sec_res_title">Publications & Registered Copyright</h2>
+          </div>
+          <a href="https://www.researchgate.net/profile/Baringga-De-Erwada" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono-tech text-xs text-accent hover:underline">
+            <span>ResearchGate Profile ↗</span>
+          </a>
+        </div>
+
+        <div id="publications-list" class="divide-y divide-hairline border-y border-hairline bg-surface rounded-lg overflow-hidden reveal"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CREDENTIALS, EDUCATION, LEADERSHIP & HONORS -->
+    <section id="credentials" class="border-b border-hairline py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">05 / CREDENTIALS</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink" data-i18n="sec_cred_title">Education, Training, Leadership & Honors</h2>
+          </div>
+          <div id="cred-tabs" class="flex flex-wrap gap-1.5 bg-surface-alt p-1 rounded-lg border border-hairline"></div>
+        </div>
+
+        <div id="cred-content" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CONTACT & INTERACTIVE DISPATCH -->
+    <section id="contact" class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="font-mono-tech text-xs uppercase tracking-widest text-accent mb-2">06 / CONTACT</div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight" data-i18n="sec_contact_title">
+                Open to engineering, product, ERP, and research collaborations.
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-muted leading-relaxed" data-i18n="sec_contact_desc">
+              Based in Jakarta, Indonesia. Reach out directly for full-time roles, freelance web/system builds, ERP rollout support, or academic collaboration.
+            </p>
+
+            <!-- Direct Copy Cards -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-hairline bg-surface">
+                <div class="min-w-0">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint">EMAIL</div>
+                  <div class="text-sm font-medium text-ink truncate">baringgaau@gmail.com</div>
+                </div>
+                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded border border-hairline hover:border-ink font-mono-tech text-xs text-ink shrink-0 transition-colors" data-i18n="btn_copy">Copy</button>
+              </div>
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-hairline bg-surface">
+                <div class="min-w-0">
+                  <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint">PHONE / WHATSAPP</div>
+                  <div class="text-sm font-medium text-ink truncate">+62 858-5078-7836</div>
+                </div>
+                <button id="copy-phone-btn" type="button" class="px-3 py-1.5 rounded border border-hairline hover:border-ink font-mono-tech text-xs text-ink shrink-0 transition-colors" data-i18n="btn_copy">Copy</button>
               </div>
             </div>
-          </div>    
+
+            <!-- External Profiles -->
+            <div class="pt-2">
+              <div class="font-mono-tech text-[10px] uppercase tracking-widest text-faint mb-3" data-i18n="links_label">Verified Profiles</div>
+              <div class="flex flex-wrap gap-2">
+                <a href="https://linkedin.com/in/baringgaau" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink transition-colors">LinkedIn ↗</a>
+                <a href="https://github.com/baringgaau" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink transition-colors">GitHub ↗</a>
+                <a href="https://www.researchgate.net/profile/Baringga-De-Erwada" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink transition-colors">ResearchGate ↗</a>
+                <a href="https://its.id/m/PortofolioBaringgaAuricoDeErwada" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink transition-colors">ITS Portfolio ↗</a>
+                <a href="https://www.youtube.com/@BaringgaAuricoDeErwada" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md border border-hairline bg-surface hover:border-ink text-xs font-medium text-ink transition-colors">YouTube ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Quick Inquiry Composer -->
+          <div class="lg:col-span-7 bg-surface border border-hairline rounded-lg p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="composer_title">Quick Message Composer</h3>
+              <span class="font-mono-tech text-[11px] text-faint">MAILTO DISPATCH</span>
+            </div>
+
+            <div class="mb-4">
+              <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-faint mb-2" data-i18n="composer_topic">Select Topic</label>
+              <div id="topic-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <form id="inquiry-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-name" class="block text-xs font-medium text-muted mb-1.5" data-i18n="composer_name">Your Name</label>
+                  <input id="inq-name" type="text" required placeholder="Alex Wijaya" class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-sm text-ink focus:outline-none focus:border-ink">
+                </div>
+                <div>
+                  <label for="inq-org" class="block text-xs font-medium text-muted mb-1.5" data-i18n="composer_org">Company / Organization</label>
+                  <input id="inq-org" type="text" placeholder="PT / Startup / University" class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-sm text-ink focus:outline-none focus:border-ink">
+                </div>
+              </div>
+              <div>
+                <label for="inq-msg" class="block text-xs font-medium text-muted mb-1.5" data-i18n="composer_msg">Message Brief</label>
+                <textarea id="inq-msg" rows="4" required placeholder="Share role details, project scope, or collaboration ideas..." class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-sm text-ink focus:outline-none focus:border-ink"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="font-mono-tech text-[11px] text-faint" data-i18n="composer_note">Opens your default email client pre-addressed to baringgaau@gmail.com</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold transition-opacity hover:opacity-90" style="background-color: var(--ink); color: var(--bg);">
+                  <span data-i18n="composer_send">Draft Email</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-        </div>
-        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="border-t border-hairline bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-faint font-mono-tech">
+      <div>© 2026 BARINGGA AURICO DE ERWADA · JAKARTA, ID</div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-ink transition-colors">BACK TO TOP ↑</a>
+        <span>·</span>
+        <span>BARINGGA.GITHUB.IO</span>
       </div>
     </div>
   </footer>
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Project Case-Study Slide-Over Drawer -->
+  <div id="project-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-panel" class="drawer-panel w-full max-w-2xl bg-canvas border-l border-hairline h-full overflow-y-auto p-6 sm:p-8 flex flex-col">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-hairline">
+        <span id="drawer-meta" class="font-mono-tech text-xs uppercase tracking-widest text-accent"></span>
+        <button id="drawer-close" type="button" class="p-2 rounded-md border border-hairline bg-surface hover:border-ink text-ink" aria-label="Close case study">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="py-6 space-y-6 flex-1"></div>
+    </div>
+  </div>
 
-  <!-- Vendor file JS -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmd-modal" class="cmd-backdrop fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-start justify-center pt-20 px-4" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="w-full max-w-lg bg-surface border border-strong rounded-xl shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-hairline">
+        <svg class="w-4 h-4 text-faint shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="text" placeholder="Jump to section, open project, toggle theme..." class="w-full bg-transparent text-sm text-ink placeholder:text-faint focus:outline-none">
+        <button id="cmd-close" type="button" class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded border border-hairline text-faint hover:text-ink">ESC</button>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
 
-  <!-- Main file JS -->
-  <script src="assets/js/main.js"></script>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-md border border-strong shadow-lg font-mono-tech text-xs" style="background-color: var(--ink); color: var(--bg);"></div>
 
+  <script>
+    const I18N = {
+      en: {
+        nav_disciplines: "Disciplines",
+        nav_experience: "Experience",
+        nav_projects: "Archive",
+        nav_research: "Publications",
+        nav_credentials: "Credentials",
+        nav_contact: "Contact",
+        cmd_btn: "Index",
+        hero_status: "Jakarta, Indonesia · Available for Full-Time & Consulting",
+        hero_bio: "Information Systems graduate from Institut Teknologi Sepuluh Nopember (ITS) working across software engineering, enterprise ERP implementation, digital product strategy, data analytics, and service operations. I build production web and mobile systems, structure business workflows, and turn operational bottlenecks into measurable output.",
+        hero_cta_work: "Explore 10 Case Studies",
+        hero_cta_contact: "Get in Touch",
+        hero_current_role: "Now: Service Ops Intern @ MyRobin.id",
+        stat_gpa: "ITS GPA (145 SKS)",
+        stat_builds: "Shipped Projects",
+        stat_pubs: "Papers & HAKI IP",
+        stat_roles: "Industry Roles",
+        lens_label: "Perspective Lens (Filter My Profile)",
+        lens_all: "All Disciplines",
+        lens_eng: "Software & Systems",
+        lens_erp: "ERP & Operations",
+        lens_prod: "Product, Business & Data",
+        lens_res: "Research, UX & Leadership",
+        sec_cap_title: "Four Disciplines, One Integrated Practice",
+        sec_cap_sub: "Click any skill tag below to trace exactly where I have applied it across production systems, enterprise rollouts, and research.",
+        trace_label: "Verified Evidence For",
+        trace_clear: "Clear filter",
+        sec_exp_title: "Career & Industry Track Record",
+        sec_exp_sub: "From high-volume SLA service operations and Odoo ERP customization to Power BI analytics and vendor negotiation.",
+        sec_proj_title: "Projects, Systems & Case Studies",
+        sec_res_title: "Publications & Registered Copyright",
+        sec_cred_title: "Education, Training, Leadership & Honors",
+        sec_contact_title: "Open to engineering, product, ERP, and research collaborations.",
+        sec_contact_desc: "Based in Jakarta, Indonesia. Reach out directly for full-time roles, freelance web and system builds, ERP rollout support, or academic collaboration.",
+        btn_copy: "Copy",
+        links_label: "Verified Profiles",
+        composer_title: "Quick Message Composer",
+        composer_topic: "Select Topic",
+        composer_name: "Your Name",
+        composer_org: "Company / Organization",
+        composer_msg: "Message Brief",
+        composer_note: "Opens your default email client pre-addressed to baringgaau@gmail.com",
+        composer_send: "Draft Email",
+        view_case: "Inspect Case Study",
+        live_demo: "Live App",
+        source_code: "Repository",
+        read_paper: "Read Publication",
+        no_projects: "No projects match that filter or search keyword.",
+        copied_email: "Email copied: baringgaau@gmail.com",
+        copied_phone: "Phone copied: +62 858-5078-7836"
+      },
+      id: {
+        nav_disciplines: "Disiplin",
+        nav_experience: "Pengalaman",
+        nav_projects: "Arsip Proyek",
+        nav_research: "Publikasi",
+        nav_credentials: "Kredensial",
+        nav_contact: "Kontak",
+        cmd_btn: "Indeks",
+        hero_status: "Jakarta, Indonesia · Terbuka untuk Full-Time & Konsultasi",
+        hero_bio: "Lulusan S1 Sistem Informasi Institut Teknologi Sepuluh Nopember (ITS) yang bergerak lintas disiplin: rekayasa perangkat lunak, implementasi ERP, strategi produk digital, analitik data, dan operasional layanan. Saya membangun aplikasi web dan mobile siap pakai, merapikan alur bisnis, serta mengubah hambatan operasional menjadi hasil terukur.",
+        hero_cta_work: "Jelajahi 10 Studi Kasus",
+        hero_cta_contact: "Hubungi Saya",
+        hero_current_role: "Saat ini: Service Ops Intern @ MyRobin.id",
+        stat_gpa: "IPK ITS (145 SKS)",
+        stat_builds: "Proyek Terpublikasi",
+        stat_pubs: "Jurnal & HAKI",
+        stat_roles: "Pengalaman Industri",
+        lens_label: "Lensa Profil (Fokuskan Tampilan)",
+        lens_all: "Semua Disiplin",
+        lens_eng: "Software & Sistem",
+        lens_erp: "ERP & Operasional",
+        lens_prod: "Produk, Bisnis & Data",
+        lens_res: "Riset, UX & Kepemimpinan",
+        sec_cap_title: "Empat Disiplin dalam Satu Praktik Terpadu",
+        sec_cap_sub: "Klik label keahlian di bawah untuk melacak di proyek dan pengalaman kerja mana saja teknologi atau metode tersebut saya terapkan.",
+        trace_label: "Bukti Penerapan Untuk",
+        trace_clear: "Hapus filter",
+        sec_exp_title: "Rekam Jejak Karier & Industri",
+        sec_exp_sub: "Mulai dari validasi operasional berstandar SLA dan kustomisasi ERP Odoo hingga analitik Power BI serta negosiasi vendor.",
+        sec_proj_title: "Proyek, Sistem & Studi Kasus",
+        sec_res_title: "Publikasi Ilmiah & Hak Cipta (HAKI)",
+        sec_cred_title: "Pendidikan, Pelatihan, Organisasi & Penghargaan",
+        sec_contact_title: "Terbuka untuk kolaborasi engineering, produk, ERP, dan riset.",
+        sec_contact_desc: "Berbasis di Jakarta, Indonesia. Silakan hubungi langsung untuk peluang kerja penuh waktu, pembuatan web/sistem freelance, dukungan implementasi ERP, maupun kolaborasi riset.",
+        btn_copy: "Salin",
+        links_label: "Profil Terverifikasi",
+        composer_title: "Kirim Pesan Cepat",
+        composer_topic: "Pilih Topik",
+        composer_name: "Nama Anda",
+        composer_org: "Perusahaan / Instansi",
+        composer_msg: "Ringkasan Pesan",
+        composer_note: "Membuka aplikasi email Anda langsung ke baringgaau@gmail.com",
+        composer_send: "Buat Draf Email",
+        view_case: "Buka Studi Kasus",
+        live_demo: "Buka Aplikasi",
+        source_code: "Repositori",
+        read_paper: "Baca Publikasi",
+        no_projects: "Tidak ada proyek yang cocok dengan kata kunci atau filter tersebut.",
+        copied_email: "Email disalin: baringgaau@gmail.com",
+        copied_phone: "Nomor disalin: +62 858-5078-7836"
+      }
+    };
+
+    const LENS_SUMMARIES = {
+      all: {
+        tag: "ALL DISCIPLINES",
+        en: "Generalist builder with deep execution roots: full-stack web & mobile apps, 8-module Odoo V17 ERP delivery, Power BI ETL pipelines, Agile product management, and Kemenkumham RI registered HAKI simulation software.",
+        id: "Praktisi generalis dengan fondasi eksekusi teknis kuat: aplikasi web & mobile full-stack, implementasi 8 modul ERP Odoo V17, pipeline ETL Power BI, manajemen produk Agile, hingga perangkat lunak simulasi terdaftar HAKI Kemenkumham RI."
+      },
+      engineering: {
+        tag: "SOFTWARE & SYSTEMS",
+        en: "Hands-on across React 18/19, PHP 8.2/Laravel 12, Flutter 3.x (Dart), Python (Odoo), Firebase, SQL/NoSQL, REST APIs (Gemini API, HTTPS), Docker multi-stage builds, GitHub Actions CI/CD, Jest, and SonarQube.",
+        id: "Berpengalaman langsung dengan React 18/19, PHP 8.2/Laravel 12, Flutter 3.x (Dart), Python (Odoo), Firebase, SQL/NoSQL, integrasi REST API (Gemini API, HTTPS), Docker multi-stage, GitHub Actions CI/CD, Jest, dan SonarQube."
+      },
+      erp: {
+        tag: "ERP & OPERATIONS",
+        en: "Customized 8 core Odoo V17 modules, completed SAP S/4HANA (MM, SD, PP) training, reconciled 500+ SKUs, configured RBAC, co-trained 50+ client users, and run 50-60 items/day SLA Quality Control & MTM financial reconciliation.",
+        id: "Mengkustomisasi 8 modul inti Odoo V17, lulus pelatihan SAP S/4HANA (MM, SD, PP), merekonsiliasi 500+ SKU, mengatur RBAC, melatih 50+ staf klien, serta menjalankan QC SLA 50-60 item/hari dan rekonsiliasi laporan MTM."
+      },
+      product: {
+        tag: "PRODUCT, BUSINESS & DATA",
+        en: "Bridges engineering and commercial growth: TAM/SAM/SOM feasibility modeling, 93.75% Agile Scrum sprint delivery, Power Query ETL & Power BI dashboards (+11% active users), and vendor negotiation saving Rp49,000/package.",
+        id: "Menjembatani tim teknis dan pertumbuhan bisnis: studi kelayakan TAM/SAM/SOM, penyelesaian sprint Agile Scrum 93,75%, dashboard Power BI & ETL Power Query (+11% pengguna aktif), serta negosiasi vendor hemat Rp49.000/paket."
+      },
+      research: {
+        tag: "RESEARCH, UX & LEADERSHIP",
+        en: "Co-Creator of a 2026 Kemenkumham RI HAKI Computer Program, co-author of 3 peer-reviewed papers (Jurnal SISFO, Jurnal Anestesi, Jurnal SINTAK), UX usability facilitator (SUS 79.06), and Village Coordinator in Maluku (KKN Kebangsaan XII).",
+        id: "Pencipta (Co-Creator) HAKI Program Komputer Kemenkumham RI 2026, penulis di 3 jurnal ilmiah (Jurnal SISFO, Jurnal Anestesi, Jurnal SINTAK), fasilitator usability testing (SUS 79,06), serta Koordinator Desa KKN Kebangsaan XII di Maluku."
+      }
+    };
+
+    const PILLARS = [
+      {
+        id: "engineering",
+        num: "01",
+        title: { en: "Software & Full-Stack Engineering", id: "Rekayasa Perangkat Lunak & Full-Stack" },
+        desc: {
+          en: "Production SPAs, server-rendered Laravel platforms, Flutter Android apps, CI/CD pipelines, and spreadsheet automations.",
+          id: "SPA produksi, platform Laravel, aplikasi Android Flutter, alur CI/CD, hingga otomasi Google Apps Script."
+        },
+        skills: ["React", "Laravel", "PHP", "Flutter", "Firebase", "Python", "Docker", "GitHub Actions", "Google Apps Script", "SQL", "REST API", "Tailwind CSS"]
+      },
+      {
+        id: "erp",
+        num: "02",
+        title: { en: "Enterprise ERP & Service Operations", id: "Sistem ERP & Operasional Layanan" },
+        desc: {
+          en: "End-to-end ERP rollout, legacy master data migration, RBAC governance, stock opname, and high-volume SLA quality control.",
+          id: "Implementasi ERP end-to-end, migrasi master data, kontrol akses RBAC, stock opname, dan penjaminan mutu SLA."
+        },
+        skills: ["Odoo V17", "SAP S/4HANA", "Web GIS", "RBAC", "UAT & BAST", "SLA Quality Control", "BPMN", "Cisco DevNet"]
+      },
+      {
+        id: "product",
+        num: "03",
+        title: { en: "Product Strategy, Business & Data", id: "Strategi Produk, Bisnis & Analitik Data" },
+        desc: {
+          en: "Market sizing, financial feasibility, Agile Scrum execution, Power Query ETL pipelines, Power BI dashboards, and vendor deals.",
+          id: "Pemetaan pasar, studi kelayakan finansial, eksekusi Agile Scrum, pipeline ETL Power Query, dashboard Power BI, dan negosiasi vendor."
+        },
+        skills: ["Power BI", "Power Query ETL", "Agile Scrum", "SRS & FRD", "Feasibility Study", "Vensim PLE 10", "Vendor Negotiation", "Excel"]
+      },
+      {
+        id: "research",
+        num: "04",
+        title: { en: "UX Design, Research & Creative Media", id: "Desain UX, Riset & Media Kreatif" },
+        desc: {
+          en: "Qualitative user research, Figma prototyping, SUS usability testing, academic publications, and data-driven content growth.",
+          id: "Riset pengguna kualitatif, prototipe Figma, pengujian kegunaan SUS, publikasi jurnal, serta pertumbuhan konten berbasis data."
+        },
+        skills: ["Figma", "Usability Testing", "System Dynamics", "Academic Research", "Adobe Photoshop", "Adobe Premiere Pro", "Social Media Growth"]
+      }
+    ];
+
+    const EXPERIENCES = [
+      {
+        id: "myrobin",
+        lens: ["erp", "product"],
+        org: "PT Majapahit Solusi Bersama (MyRobin.id)",
+        role: { en: "Service Operations Excellence Intern", id: "Service Operations Excellence Intern" },
+        program: "MagangHub Kemnaker RI · BetterPlace Group",
+        period: { en: "Nov 2026 - Present", id: "Nov 2026 - Sekarang" },
+        location: "Jakarta, Indonesia (Onsite)",
+        metrics: [
+          { val: "50-60", label: { en: "Items / Day SLA QC", id: "Item / Hari QC SLA" } },
+          { val: "MTM", label: { en: "2026 Lost Tracker", id: "Rekonsiliasi MTM 2026" } },
+          { val: "GAS", label: { en: "Sheet Automation", id: "Otomasi Apps Script" } }
+        ],
+        summary: {
+          en: "Placed in the Service Operation Support (Reporting & Analyst) unit supporting high-volume document verification, outbound quality control, annual financial loss reconciliation, and operational workflow automation.",
+          id: "Ditempatkan di unit Service Operation Support (Reporting & Analyst) untuk menangani verifikasi berkas volume tinggi, kontrol kualitas layanan, rekonsiliasi laporan kerugian tahunan, serta otomasi alur kerja."
+        },
+        bullets: {
+          en: [
+            "Execute daily document validation and outbound Quality Control for 50-60 operational items per day in strict compliance with service SLA and anomaly escalation protocols.",
+            "Compile and reconcile the 2026 Monthly Lost Tracker (detail MTM and dashboard MTM via formula-driven sheets) across COD, Lost Damage, and Others categories for annual management reporting.",
+            "Build Google Apps Script automations to standardize daily operational reporting, speed up repetitive validation checks, and minimize manual input errors.",
+            "Collaborate with Data Analysts, Customer Service, and Investigation teams to surface workflow bottlenecks and improve unit reporting accuracy."
+          ],
+          id: [
+            "Menjalankan validasi kelengkapan berkas dan Quality Control harian sebanyak 50-60 item per hari sesuai SLA layanan dan prosedur eskalasi anomali.",
+            "Menyusun dan merekonsiliasi Monthly Lost Tracker 2026 (detail MTM dan dashboard MTM berbasis rumus terstruktur) untuk kategori COD, Lost Damage, dan Others sebagai bahan laporan tahunan.",
+            "Menulis otomasi Google Apps Script pada spreadsheet untuk menstandardisasi laporan harian, mempercepat pemeriksaan rutin, dan mengurangi kesalahan input manual.",
+            "Berkolaborasi dengan tim Data Analyst, Customer Service, dan Investigasi guna memetakan bottleneck alur layanan dan meningkatkan akurasi pelaporan unit."
+          ]
+        },
+        tags: ["SLA Quality Control", "Google Apps Script", "Excel", "Reporting & Analyst"]
+      },
+      {
+        id: "rmdoo",
+        lens: ["engineering", "erp"],
+        org: "PT RMDOO Teknologi Indonesia",
+        role: { en: "Junior Developer & ERP Implementer", id: "Junior Developer & ERP Implementer" },
+        program: "Enterprise IT & ERP Delivery",
+        period: { en: "Oct 2025 - Jun 2026", id: "Okt 2025 - Jun 2026" },
+        location: "Sidoarjo, East Java",
+        metrics: [
+          { val: "8", label: { en: "Odoo V17 Modules", id: "Modul Inti Odoo V17" } },
+          { val: "500+", label: { en: "SKUs Reconciled", id: "SKU Direkonsiliasi" } },
+          { val: "50+", label: { en: "Client Staff Trained", id: "Staf Klien Dilatih" } }
+        ],
+        summary: {
+          en: "Combined software customization with end-to-end ERP consulting across institutional and enterprise clients, bridging technical development with on-site operational rollout.",
+          id: "Menggabungkan kustomisasi perangkat lunak dan implementasi ERP menyeluruh bagi klien institusi maupun perusahaan, menjembatani tim teknis dengan operasional lapangan."
+        },
+        bullets: {
+          en: [
+            "Customized features across 8 core Odoo V17 modules (Sales, Inventory, Manufacturing, Accounting, CRM, POS, Procurement, Project) and contributed to Web GIS and mobile inventory recording apps.",
+            "Handled debugging, bug fixing, API integration, legacy database migration, testing, and deployment support during live client rollouts.",
+            "Cleaned and mapped legacy customer, prospect, and inventory master data into new schemas, removed duplicates, configured Role-Based Access Control (RBAC), verified price lists, and reconciled 500+ SKUs before go-live.",
+            "Drafted Functional Requirement Documents (FRD) and user manuals, executed User Acceptance Testing (UAT) through official handover (BAST), and co-trained 50+ client staff."
+          ],
+          id: [
+            "Membangun dan mengkustomisasi fitur pada 8 modul inti Odoo V17 (Sales, Inventory, Manufacturing, Accounting, CRM, POS, Procurement, Project) serta berkontribusi pada aplikasi Web GIS dan pencatatan inventaris mobile.",
+            "Menangani debugging, perbaikan bug, integrasi API, migrasi basis data lama, pengujian, serta dukungan deployment selama peluncuran sistem di klien.",
+            "Membersihkan dan memetakan master data pelanggan, prospek, dan stok lama ke skema baru, menghapus duplikasi, mengatur Role-Based Access Control (RBAC), memvalidasi daftar harga, serta merekonsiliasi 500+ SKU sebelum go-live.",
+            "Menyusun Functional Requirement Document (FRD) dan panduan pengguna, menjalankan User Acceptance Testing (UAT) hingga serah terima resmi (BAST), serta melatih 50+ staf klien."
+          ]
+        },
+        tags: ["Odoo V17", "Python", "Web GIS", "SQL", "REST API", "RBAC", "SRS & FRD", "UAT & BAST"]
+      },
+      {
+        id: "klakklik",
+        lens: ["product", "research"],
+        org: "PT Klakklik Inovasi Digital",
+        role: { en: "R&D, Data Analyst & Social Media Intern", id: "Staf Magang R&D, Analis Data & Media Sosial" },
+        program: "Digital Product & Growth Analytics (perfx.id)",
+        period: { en: "Apr 2025 - Aug 2025", id: "Apr 2025 - Agu 2025" },
+        location: "Central Jakarta, DKI Jakarta",
+        metrics: [
+          { val: "+11%", label: { en: "Active User Growth", id: "Kenaikan User Aktif" } },
+          { val: "1,878", label: { en: "TikTok Followers", id: "Pengikut TikTok" } },
+          { val: "ETL", label: { en: "Power BI Pipeline", id: "Alur ETL Power BI" } }
+        ],
+        summary: {
+          en: "Operated at the intersection of R&D, BI analytics, and digital growth for perfx.id, turning raw backend exports and competitor benchmarks into product and marketing decisions.",
+          id: "Berperan di persimpangan R&D, analitik BI, dan pertumbuhan digital untuk perfx.id, mengubah data ekspor mentah dan riset kompetitor menjadi keputusan fitur dan pemasaran."
+        },
+        bullets: {
+          en: [
+            "Acted as R&D bridge between the development team and Project Owner, translating competitor benchmarks and market insights into concrete feature refinements that helped lift active users by 11% in month three.",
+            "Designed automated Power Query ETL pipelines to ingest raw backend CSV exports, standardize transaction schemas, and flag anomalies automatically.",
+            "Built interactive Power BI weekly performance dashboards tracking perfx.id user acquisition and revenue growth for direct review with the Project Manager.",
+            "Directed data-backed content calendars across Instagram, TikTok, and YouTube, growing @perfx_tech from 0 to 1,878 organic followers in 4 months."
+          ],
+          id: [
+            "Menjadi jembatan R&D antara tim developer dan Project Owner, menerjemahkan analisis kompetitor dan kebutuhan pasar menjadi rekomendasi fitur yang membantu menaikkan pengguna aktif sebesar 11% pada bulan ketiga.",
+            "Merancang alur ETL otomatis menggunakan Power Query untuk mengolah ekspor CSV mentah dari backend, menstandardisasi format transaksi, dan mendeteksi inkonsistensi secara otomatis.",
+            "Membangun dashboard kinerja mingguan interaktif di Power BI untuk memantau akuisisi pengguna dan pendapatan perfx.id yang dipaparkan langsung kepada Project Manager.",
+            "Mengelola perencanaan konten berbasis data di Instagram, TikTok, dan YouTube, menumbuhkan akun @perfx_tech dari 0 menjadi 1.878 pengikut dalam 4 bulan."
+          ]
+        },
+        tags: ["Power BI", "Power Query ETL", "Excel", "Social Media Growth", "Adobe Premiere Pro", "Adobe Photoshop"]
+      },
+      {
+        id: "kami",
+        lens: ["product", "erp"],
+        org: "Yayasan Karya Anak Milenial Indonesia (KAMI Foundation)",
+        role: { en: "Business Development & Operations Staff", id: "Staf Business Development & Operasional" },
+        program: "Commercial Growth & National Logistics",
+        period: { en: "Aug 2023 - Feb 2024", id: "Agu 2023 - Feb 2024" },
+        location: "Malang, East Java",
+        metrics: [
+          { val: "112.5%", label: { en: "Sales Target (225/200)", id: "Target Penjualan" } },
+          { val: "Rp49K", label: { en: "Saved / Package", id: "Hemat / Paket" } },
+          { val: "160", label: { en: "Team & Volunteers", id: "Panitia & Relawan" } }
+        ],
+        summary: {
+          en: "Led commercial merchandising growth, regional vendor procurement negotiation, and inter-island air cargo logistics for national youth social expeditions.",
+          id: "Mengelola pertumbuhan komersial merchandise, negosiasi vendor lintas provinsi, serta logistik kargo udara antar-pulau untuk program pengabdian pemuda nasional."
+        },
+        bullets: {
+          en: [
+            "Executed market mapping, pricing research, and sales campaigns achieving 225 packages sold against a 200-package target (112.5%) across SW1, Lombok/Sumba Edition, and IMCONNECT lines.",
+            "Built a centralized vendor master database across East and West Java and negotiated production pricing directly, cutting costs by Rp49,000 per package (over Rp11M saved across 225 packages).",
+            "Structured checklist-based operational tracking in Google Sheets and Trello to coordinate inter-island air cargo logistics across 5 core committee members and 155 regional volunteers."
+          ],
+          id: [
+            "Menjalankan riset pasar, penentuan harga, dan kampanye pemasaran hingga menembus 225 paket terjual dari target 200 paket (112,5%) pada lini SW1, Lombok/Sumba Edition, dan IMCONNECT.",
+            "Membangun basis data vendor terpusat di Jawa Timur dan Jawa Barat serta bernegosiasi langsung dengan produsen, menghemat biaya Rp49.000 per paket (total efisiensi lebih dari Rp11 juta).",
+            "Merancang alur pelacakan logistik berbasis checklist di Google Sheets dan Trello untuk distribusi kargo udara antar-pulau bersama 5 panitia inti dan 155 relawan daerah."
+          ]
+        },
+        tags: ["Vendor Negotiation", "Feasibility Study", "Excel", "SLA Quality Control"]
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        id: "sibonar",
+        code: "PRJ-01",
+        year: "2026",
+        category: "web",
+        categoryLabel: { en: "Web & Full-Stack", id: "Web & Full-Stack" },
+        title: "SIBONAR",
+        subtitle: { en: "Institutional Inventory Requisition SPA", id: "Aplikasi Web Bon Barang & Inventaris Instansi" },
+        context: { en: "Lembaga Pemasyarakatan Kelas IIB Pasuruan", id: "Lembaga Pemasyarakatan Kelas IIB Pasuruan" },
+        role: { en: "Sole Web Developer", id: "Web Developer Tunggal" },
+        summary: {
+          en: "Login-free institutional supply requisition app generating unique Bon Codes, paired with an Admin Approval portal that deducts stock automatically, logs mutations, handles appeals (Banding), captures pickup photo proof, and prints Bon slips.",
+          id: "Aplikasi permintaan alat tulis dan perlengkapan instansi tanpa login dengan kode Bon unik, dilengkapi portal persetujuan Admin (ACC) yang memotong stok otomatis, mencatat mutasi, fitur Banding, bukti foto pengambilan, dan cetak struk Bon."
+        },
+        details: {
+          en: [
+            "Architected as a fast client-side routed Single Page Application (SPA) deployed on Firebase Hosting with Firebase SDK realtime data sync.",
+            "Designed frictionless requester flow: browse live stock catalog, submit requisition cart, and receive a trackable Bon Code without account overhead.",
+            "Built Admin ACC workflow with automated inventory deduction, audit-ready mutation ledger, rejection appeal (Banding) status flow, pickup photo proof upload, and printable slip generation."
+          ],
+          id: [
+            "Dibangun sebagai Single Page Application (SPA) dengan client-side routing di Firebase Hosting menggunakan sinkronisasi data Firebase SDK.",
+            "Merancang alur pemohon tanpa hambatan: melihat katalog stok langsung, mengajukan bon barang, dan mendapatkan Kode Bon unik tanpa perlu registrasi akun.",
+            "Membangun portal Admin ACC lengkap dengan pengurangan stok otomatis, log mutasi audit, pelacakan status dan pengajuan Banding, unggah foto bukti serah terima, serta cetak lembar Bon."
+          ]
+        },
+        metrics: ["Firebase Hosting", "Auto Stock Ledger", "Printable Bon Slip"],
+        stack: ["JavaScript", "Firebase", "Tailwind CSS", "REST API"],
+        links: [
+          { label: "live", url: "https://sibonarclone.web.app" }
+        ]
+      },
+      {
+        id: "traffic-health",
+        code: "PRJ-02",
+        year: "2026",
+        category: "web",
+        categoryLabel: { en: "Web & Full-Stack", id: "Web & Full-Stack" },
+        title: "Traffic Health Education",
+        subtitle: { en: "Web Learning, Quiz & Research Data Platform", id: "Platform Edukasi, Kuis & Pengumpulan Data Riset" },
+        context: { en: "UINMA Community Service (Abmas)", id: "Pengabdian Masyarakat (Abmas) UINMA" },
+        role: { en: "Full-Stack Web Developer", id: "Full-Stack Web Developer" },
+        summary: {
+          en: "React 19 learning and public-health assessment platform backed by Firebase Firestore, Auth, and Security Rules, featuring Profile Guard, Pre/Post-Test quizzes, progress tracking, and an Admin Panel with one-click SheetJS (.xlsx) export.",
+          id: "Platform pembelajaran dan asesmen kesehatan lalu lintas berbasis React 19 dan Firebase (Firestore, Auth, Security Rules) dengan Profile Guard, Pre/Post-Test, pelacakan progres, serta Panel Admin dengan ekspor Excel (.xlsx) via SheetJS."
+        },
+        details: {
+          en: [
+            "Built with React 19, Vite, and React Router connected to Cloud Firestore, Firebase Auth, Hosting, and custom Firestore Security Rules.",
+            "Implemented Profile Guard routing to ensure complete demographic metadata before participants access reading modules, questionnaires, and Pre-Test/Post-Test/Public quizzes.",
+            "Engineered an Admin Analytics Dashboard enabling researchers to inspect completion rates and export clean Excel (.xlsx) datasets directly via SheetJS."
+          ],
+          id: [
+            "Dikembangkan memakai React 19, Vite, dan React Router yang terhubung dengan Cloud Firestore, Firebase Auth, Hosting, serta Firestore Security Rules.",
+            "Menerapkan Profile Guard untuk memastikan kelengkapan data partisipan sebelum mengakses modul bacaan, kuesioner, dan kuis Pre-Test, Post-Test, maupun kuis publik.",
+            "Menyediakan Panel Admin agar tim peneliti dapat memantau progres peserta dan mengekspor data siap olah ke format Excel (.xlsx) melalui SheetJS."
+          ]
+        },
+        metrics: ["React 19 + Vite", "SheetJS .xlsx Export", "Firestore Security Rules"],
+        stack: ["React", "Firebase", "Tailwind CSS", "JavaScript"],
+        links: [
+          { label: "live", url: "https://traffic-health-education.web.app" },
+          { label: "repo", url: "https://github.com/baringgaau/traffic-health-education" }
+        ]
+      },
+      {
+        id: "rent2go",
+        code: "PRJ-03",
+        year: "2024-2026",
+        category: "product",
+        categoryLabel: { en: "Product & Business", id: "Produk & Bisnis" },
+        title: "RENT2GO",
+        subtitle: { en: "Event Equipment Rental E-Commerce & Scrum Study", id: "E-Commerce Persewaan Peralatan Event & Riset Scrum" },
+        context: { en: "PKM-K & Published in Jurnal SISFO Vol. 13 No. 01 (2026)", id: "PKM-K & Publikasi Jurnal SISFO Vol. 13 No. 01 (2026)" },
+        role: { en: "Product & Business Core Team", id: "Tim Inti Bisnis & Produk" },
+        summary: {
+          en: "End-to-end digital venture from market sizing (TAM Rp7.475B, SAM Rp4.02B, SOM Rp865M, 6.2-month Payback Period) to 8 Agile Scrum sprints (93.75% completion, SUS 79.06/100) and peer-reviewed publication.",
+          id: "Pengembangan produk digital menyeluruh dari pemetaan pasar (TAM Rp7,475 M, SAM Rp4,02 M, SOM Rp865 Jt, Payback Period 6,2 bulan) hingga 8 sprint Agile Scrum (93,75% tuntas, SUS 79,06/100) dan publikasi Jurnal SISFO."
+        },
+        details: {
+          en: [
+            "Authored full Business Plan & Feasibility Study: competitor analysis (Raggam, Eventkampus.com), Business Model Canvas, 3% admin fee + paid ad monetization, 4-year revenue projection (up to Rp388.95M), and 6.2-month payback period.",
+            "Owned SRS documentation, product backlog prioritization, and UI/UX flows (digital E-MOU, rental catalog, stock control, checkout) across 8 Agile Scrum sprints achieving 93.75% sprint completion.",
+            "Validated product usability with System Usability Scale (SUS) score of 79.06/100 and co-authored the published study in Jurnal SISFO (May 2026)."
+          ],
+          id: [
+            "Menyusun Business Plan & Feasibility Study lengkap: analisis kompetitor (Raggam, Eventkampus.com), Business Model Canvas, monetisasi biaya admin 3% dan paket iklan, proyeksi pendapatan 4 tahun (hingga Rp388,95 juta), serta Payback Period 6,2 bulan.",
+            "Menyusun dokumen SRS, prioritas product backlog, dan alur UI/UX (E-MOU digital, katalog sewa, kontrol stok, pembayaran) dalam 8 sprint Agile Scrum dengan tingkat penyelesaian 93,75%.",
+            "Menguji kelayakan antarmuka dengan skor System Usability Scale (SUS) 79,06/100 dan memublikasikan hasilnya di Jurnal SISFO (Mei 2026)."
+          ]
+        },
+        metrics: ["SUS 79.06 / 100", "93.75% Scrum Rate", "Payback 6.2 Months"],
+        stack: ["Agile Scrum", "Feasibility Study", "SRS & FRD", "Figma", "Academic Research"],
+        links: [
+          { label: "paper", url: "https://is.its.ac.id/pubs/oajis/index.php/home/detail/2009/Implementasi-Scrum-pada-Pengembangan-UIUX-untuk-E-Commerce-Persewaan-Barang-Kebutuhan-Event-Studi-Kasus-RENT2GO" }
+        ]
+      },
+      {
+        id: "vensim-haki",
+        code: "PRJ-04",
+        year: "2026",
+        category: "ux",
+        categoryLabel: { en: "Simulation & UX", id: "Simulasi & UX" },
+        title: "Supply Chain & Marketing Simulator",
+        subtitle: { en: "System Dynamics Model (Registered HAKI IP)", id: "Model Simulasi Sistem Dinamik (Hak Cipta HAKI)" },
+        context: { en: "Undergraduate Thesis · PT Multi Colour Indah Indonesia", id: "Tugas Akhir · PT Multi Colour Indah Indonesia" },
+        role: { en: "Modeler & Registered HAKI Co-Creator", id: "Perancang Model & Pencipta HAKI" },
+        summary: {
+          en: "Multivariable System Dynamics simulation built in Vensim PLE 10 to test light-steel marketing strategies, distributor lead times, price elasticity, and warehouse bottlenecks. Officially registered as a Kemenkumham RI Computer Program Copyright (2026).",
+          id: "Model simulasi Sistem Dinamik multivariabel di Vensim PLE 10 untuk menguji strategi pemasaran baja ringan, lead time distributor, elastisitas harga, dan kapasitas gudang. Terdaftar resmi sebagai Hak Cipta Program Komputer Kemenkumham RI (2026)."
+        },
+        details: {
+          en: [
+            "Modeled complex causal feedback loops linking marketing budget, price elasticity, distributor waiting times, inventory storage capacity, and revenue growth.",
+            "Ran quantitative policy scenarios to pinpoint supply chain bottlenecks before capital allocation.",
+            "Formally certified as Co-Creator of a Computer Program Copyright (HAKI) under Institut Teknologi Sepuluh Nopember, issued by DJKI Kemenkumham RI (2026)."
+          ],
+          id: [
+            "Memodelkan feedback loop bisnis multivariabel yang menghubungkan anggaran pemasaran, elastisitas harga, waktu tunggu distributor, kapasitas penyimpanan gudang, dan pertumbuhan penjualan.",
+            "Menjalankan simulasi skenario kebijakan secara kuantitatif untuk mengidentifikasi bottleneck rantai pasok sebelum pengambilan keputusan anggaran.",
+            "Tersertifikasi resmi sebagai Pencipta (Co-Creator) Hak Cipta Program Komputer (HAKI) di bawah ITS oleh DJKI Kemenkumham RI (2026)."
+          ]
+        },
+        metrics: ["HAKI Kemenkumham RI", "Vensim PLE 10", "Multivariable Feedback"],
+        stack: ["Vensim PLE 10", "System Dynamics", "Feasibility Study", "Academic Research"],
+        links: []
+      },
+      {
+        id: "nutrilink",
+        code: "PRJ-05",
+        year: "2025",
+        category: "mobile",
+        categoryLabel: { en: "Mobile & AI", id: "Mobile & AI" },
+        title: "NutriLink x HealthyGo",
+        subtitle: { en: "Flutter Android Nutrition & Gemini AI App", id: "Aplikasi Android Nutrisi Flutter & Gemini AI" },
+        context: { en: "Information Systems Capstone Project, ITS", id: "Proyek Capstone Sistem Informasi, ITS" },
+        role: { en: "Mobile Developer (Modules 4.1 & 4.2)", id: "Mobile Developer (Modul 4.1 & 4.2)" },
+        summary: {
+          en: "Android nutrition and meal-planning application built with Flutter 3.x (Dart), Firebase, and Google Gemini API (NutriAI Chatbot). Owned SRS and full engineering of User Profile Management and the TDEE Nutritional Calculation Engine.",
+          id: "Aplikasi Android perencanaan nutrisi dan menu makan menggunakan Flutter 3.x (Dart), Firebase, dan Google Gemini API (Chatbot NutriAI). Bertanggung jawab penuh atas SRS dan implementasi Manajemen Profil (Modul 4.1) serta Mesin Kalkulasi TDEE (Modul 4.2)."
+        },
+        details: {
+          en: [
+            "Integrated Firebase suite (Cloud Firestore, Auth, Storage, App Check), Google Sign-In, Google Gemini API for NutriAI assistant, fl_chart analytics, Geolocator, and Local Notifications.",
+            "Authored Software Requirements Specification (SRS) and implemented Module 4.1 (User Profile Management) and Module 4.2 (Nutritional Needs / TDEE Calculation Engine).",
+            "Engine outputs directly power personalized meal recommendations, daily schedules, and nutrition intake reports."
+          ],
+          id: [
+            "Mengintegrasikan ekosistem Firebase (Cloud Firestore, Auth, Storage, App Check), Google Sign-In, Google Gemini API untuk asisten NutriAI, grafik fl_chart, Geolocator, dan notifikasi lokal.",
+            "Menyusun SRS serta mengimplementasikan Modul 4.1 (Manajemen Profil Pengguna) dan Modul 4.2 (Mesin Perhitungan Kebutuhan Kalori & TDEE).",
+            "Keluaran mesin kalkulasi menjadi fondasi langsung untuk rekomendasi menu harian, jadwal makan, dan laporan nutrisi pengguna."
+          ]
+        },
+        metrics: ["Flutter 3.x (Dart)", "Gemini AI Chatbot", "TDEE Engine"],
+        stack: ["Flutter", "Firebase", "REST API", "SRS & FRD"],
+        links: [
+          { label: "repo", url: "https://github.com/dinalarcode/CAPS-2-2025" }
+        ]
+      },
+      {
+        id: "bersihin",
+        code: "PRJ-06",
+        year: "2025",
+        category: "web",
+        categoryLabel: { en: "Web & Full-Stack", id: "Web & Full-Stack" },
+        title: "Bersih.in",
+        subtitle: { en: "Environmental Clean-Up Campaign Platform", id: "Platform Kampanye Aksi Bersih Lingkungan" },
+        context: { en: "Software Design & Development (PPPL), ITS", id: "Perancangan & Pengembangan Perangkat Lunak (PPPL), ITS" },
+        role: { en: "Full-Stack Developer & System Designer", id: "Full-Stack Developer & System Designer" },
+        summary: {
+          en: "Full-stack Laravel 12 web platform for environmental volunteers featuring auth, text/voice search, campaign CRUD, bookmarks, and community engagement, backed by a 28-page UML Critical Design Review.",
+          id: "Platform web full-stack Laravel 12 untuk relawan aksi bersih lingkungan dengan autentikasi, pencarian teks/suara, CRUD kampanye, bookmark, serta dokumen Critical Design Review UML 28 halaman."
+        },
+        details: {
+          en: [
+            "Built using PHP 8.2, Laravel 12, Blade templates, Alpine.js, Tailwind CSS, Vite, and MySQL/SQLite.",
+            "Delivered end-to-end features including authentication, volunteer dashboard, text and voice search with filtering, campaign CRUD, bookmarking, and comment/like interactions.",
+            "Authored a comprehensive 28-page Critical Design Review covering UML Class, Use-Case, Robustness, and Sequence Diagrams alongside structured manual QA."
+          ],
+          id: [
+            "Dibangun dengan PHP 8.2, Laravel 12, Blade, Alpine.js, Tailwind CSS, Vite, serta basis data MySQL/SQLite.",
+            "Mengerjakan fitur menyeluruh meliputi autentikasi, dashboard relawan, pencarian teks dan suara beserta filter, CRUD kampanye, bookmark, hingga interaksi komentar dan suka.",
+            "Menyusun dokumen Critical Design Review 28 halaman (UML Class, Use-Case, Robustness, dan Sequence Diagram) serta pengujian manual QA."
+          ]
+        },
+        metrics: ["Laravel 12 + PHP 8.2", "28-Page UML CDR", "Voice & Text Search"],
+        stack: ["Laravel", "PHP", "Tailwind CSS", "SQL", "SRS & FRD"],
+        links: [
+          { label: "repo", url: "https://github.com/mahdaf/bersihinbykel5" }
+        ]
+      },
+      {
+        id: "shopping-list",
+        code: "PRJ-07",
+        year: "2025",
+        category: "web",
+        categoryLabel: { en: "Web & Full-Stack", id: "Web & Full-Stack" },
+        title: "Shopping List CI/CD",
+        subtitle: { en: "Cloud Web App with Full DevOps Pipeline", id: "Aplikasi Web Cloud dengan Pipeline CI/CD Lengkap" },
+        context: { en: "Systems Development & Operations (PSO), ITS", id: "Pengembangan Sistem & Operasi (PSO), ITS" },
+        role: { en: "Developer & DevOps Contributor", id: "Developer & Kontributor DevOps" },
+        summary: {
+          en: "Cloud-synced React 18 + Firebase app engineered with production DevOps discipline: dual-branch GitHub Actions CI/CD, multi-stage Docker (Node 20), Jest/RTL unit tests, ESLint, SonarQube static analysis, and Uptime Kuma monitoring.",
+          id: "Aplikasi web React 18 + Firebase yang dilengkapi praktik DevOps modern: GitHub Actions CI/CD (main & staging), multi-stage Docker (Node 20), unit test Jest/RTL, ESLint, SonarQube, dan pemantauan Uptime Kuma."
+        },
+        details: {
+          en: [
+            "Developed cloud-synced CRUD features with image uploads, search/sort controls, and Light/Dark theme persistence using React 18, Vite, and Firebase (Firestore & Auth).",
+            "Configured GitHub Actions CI/CD workflows for main and staging environments and built optimized multi-stage Dockerfiles on Node.js 20.",
+            "Enforced code quality and availability via Jest + React Testing Library unit tests, ESLint, SonarQube inspection, and Uptime Kuma uptime monitoring."
+          ],
+          id: [
+            "Mengembangkan fitur CRUD tersinkronisasi cloud dengan unggah gambar, pencarian/pengurutan, dan tema terang/gelap memakai React 18, Vite, dan Firebase (Firestore & Auth).",
+            "Mengonfigurasi alur GitHub Actions CI/CD untuk environment main dan staging serta membangun image Docker multi-stage berbasis Node.js 20.",
+            "Menjaga kualitas kode dan ketersediaan layanan melalui unit test Jest + React Testing Library, ESLint, analisis SonarQube, serta monitoring Uptime Kuma."
+          ]
+        },
+        metrics: ["GitHub Actions CI/CD", "Multi-Stage Docker", "SonarQube + Jest"],
+        stack: ["React", "Firebase", "Docker", "GitHub Actions"],
+        links: [
+          { label: "repo", url: "https://github.com/mahdaf/shopping-list" }
+        ]
+      },
+      {
+        id: "mymoney",
+        code: "PRJ-08",
+        year: "2025-2026",
+        category: "web",
+        categoryLabel: { en: "Web & Full-Stack", id: "Web & Full-Stack" },
+        title: "MyMoney",
+        subtitle: { en: "Shared & Non-Profit Expense Tracking Web App", id: "Aplikasi Pencatatan Keuangan Bersama & Non-Profit" },
+        context: { en: "Independent Freelance & Community Request", id: "Proyek Independen atas Permintaan Komunitas" },
+        role: { en: "Independent Web Developer", id: "Web Developer Independen" },
+        summary: {
+          en: "Lightweight transparent expense-tracking web application deployed on Firebase Hosting to help peer groups and a non-profit organization record shared income, log daily spending, and monitor group balances.",
+          id: "Aplikasi web pelacakan keuangan transparan di Firebase Hosting yang dibangun atas permintaan rekan dan organisasi non-profit untuk mencatat pemasukan bersama, pengeluaran harian, dan saldo kas."
+        },
+        details: {
+          en: [
+            "Built to replace fragmented chat notes and manual spreadsheets with a single web interface accessible on mobile and desktop browsers.",
+            "Tracks shared cash inflow, categorized daily expenses, and real-time group balance transparency.",
+            "Deployed live on Firebase Hosting for zero-friction everyday adoption."
+          ],
+          id: [
+            "Dibangun untuk menggantikan catatan kas manual yang tersebar dengan satu antarmuka web ringan yang nyaman diakses dari ponsel maupun desktop.",
+            "Mencatat pemasukan bersama, pengeluaran harian terkategori, dan transparansi saldo kelompok secara langsung.",
+            "Dideploy langsung di Firebase Hosting agar mudah digunakan setiap hari tanpa instalasi."
+          ]
+        },
+        metrics: ["Live Production", "Firebase Hosting", "Transparent Ledger"],
+        stack: ["JavaScript", "Firebase", "Tailwind CSS"],
+        links: [
+          { label: "live", url: "https://mymoney-id.web.app" }
+        ]
+      },
+      {
+        id: "gobis",
+        code: "PRJ-09",
+        year: "2024",
+        category: "ux",
+        categoryLabel: { en: "Simulation & UX", id: "Simulasi & UX" },
+        title: "GOBIS Suroboyo UX Redesign",
+        subtitle: { en: "Public Transit Mobile App Research & Prototyping", id: "Redesain UX Aplikasi Transportasi Publik Surabaya" },
+        context: { en: "UX Design Course, ITS (Dishub Surabaya App)", id: "Mata Kuliah Desain UX, ITS (Aplikasi Dishub Surabaya)" },
+        role: { en: "UX Researcher, Facilitator & Designer", id: "UX Researcher, Fasilitator & Desainer" },
+        summary: {
+          en: "End-to-end UX redesign addressing onboarding friction and route discovery on Surabaya's public bus app via user interviews, Empathy Maps, guest mode, smart chatbot, nearest-stop live tracking, and Figma usability testing.",
+          id: "Redesain pengalaman pengguna menyeluruh untuk mengatasi hambatan onboarding dan pencarian rute bus Surabaya melalui wawancara pengguna, Empathy Map, mode tamu tanpa login, chatbot, pelacakan halte terdekat, dan usability testing Figma."
+        },
+        details: {
+          en: [
+            "Conducted qualitative commuter interviews and synthesized User Personas and Empathy Maps to pinpoint drop-off points in the legacy transit app.",
+            "Proposed and prototyped an interactive onboarding tutorial, non-login Guest Mode, structured FAQ, smart chatbot, nearest-stop real-time bus tracking, and city tourism routing.",
+            "Served as Usability Testing Facilitator & Observer across lo-fi and hi-fi Figma prototypes covering 4 core task flows (FAQ, Chatbot, Bus Routes, Tourism), plus demo video delivery."
+          ],
+          id: [
+            "Melakukan wawancara pengguna komuter dan menyusun User Persona serta Empathy Map untuk memetakan titik kendala aplikasi lama.",
+            "Merancang solusi tutorial onboarding, mode tamu (non-login), FAQ terstruktur, smart chatbot, pelacakan bus halte terdekat secara real-time, serta panduan rute wisata.",
+            "Berperan sebagai Fasilitator dan Observer Usability Testing pada prototipe lo-fi dan hi-fi di Figma untuk 4 alur tugas utama (FAQ, Chatbot, Rute Bus, Wisata) hingga video demo."
+          ]
+        },
+        metrics: ["4 Core Task Flows", "Lo-Fi & Hi-Fi Figma", "Usability Facilitator"],
+        stack: ["Figma", "Usability Testing", "Adobe Premiere Pro"],
+        links: []
+      },
+      {
+        id: "desa-latu",
+        code: "PRJ-10",
+        year: "2024",
+        category: "product",
+        categoryLabel: { en: "Product & Business", id: "Produk & Bisnis" },
+        title: "Desa Latu Official Website",
+        subtitle: { en: "Digital Village Portal & National Community Leadership", id: "Website Resmi Desa Latu & Kepemimpinan KKN Kebangsaan" },
+        context: { en: "KKN Kebangsaan XII Universitas Pattimura, Maluku", id: "KKN Kebangsaan XII Universitas Pattimura, Maluku" },
+        role: { en: "Village Coordinator & Web Builder", id: "Koordinator Desa & Pengembang Web" },
+        summary: {
+          en: "Built the official digital village information portal for Desa Latu, Maluku as a flagship community work program while leading a 12-member cross-university team across 10 rural empowerment initiatives.",
+          id: "Membangun portal informasi resmi Desa Latu, Maluku sebagai program kerja unggulan digitalisasi desa sembari memimpin tim lintas universitas beranggotakan 12 orang untuk mengeksekusi 10 program pemberdayaan."
+        },
+        details: {
+          en: [
+            "Designed and delivered the official village information website to document local profile, public services, and regional potential in Desa Latu, Maluku.",
+            "Coordinated directly with village and sub-district government officials from needs assessment through official final handover.",
+            "Led a 12-member cross-university team delivering 10 structured community empowerment programs across health, education, and local digital literacy."
+          ],
+          id: [
+            "Merancang dan membangun situs informasi resmi desa untuk mendokumentasikan profil, layanan publik, dan potensi wilayah Desa Latu, Maluku.",
+            "Berkoordinasi langsung dengan perangkat pemerintah desa dan kecamatan mulai dari pemetaan kebutuhan hingga serah terima dokumen akhir.",
+            "Memimpin tim lintas universitas (12 anggota) mengeksekusi 10 program pemberdayaan masyarakat di bidang kesehatan, pendidikan, dan literasi digital."
+          ]
+        },
+        metrics: ["12-Member Team", "10 Village Programs", "Maluku Field Rollout"],
+        stack: ["JavaScript", "Tailwind CSS", "Academic Research"],
+        links: []
+      }
+    ];
+
+    const PUBLICATIONS = [
+      {
+        type: "HAKI / COPYRIGHT",
+        year: "2026",
+        venue: "Direktorat Jenderal Kekayaan Intelektual, Kemenkumham RI",
+        title: "Model Simulasi Sistem Dinamik untuk Evaluasi Strategi Pemasaran dan Rantai Pasok (PT Multi Colour Indah Indonesia)",
+        authors: "Registered Computer Program Co-Creator under Institut Teknologi Sepuluh Nopember (ITS)",
+        url: null
+      },
+      {
+        type: "JOURNAL ARTICLE",
+        year: "May 2026",
+        venue: "Jurnal SISFO (Vol. 13 No. 01, Open Access Journal of Information Systems ITS)",
+        title: "Implementasi Scrum pada Pengembangan UI/UX untuk E-Commerce Persewaan Barang Kebutuhan Event (Studi Kasus: RENT2GO)",
+        authors: "W. M. Nur, M. S. A. Laksono, Baringga Aurico De Erwada, M. Y. Purnama, M. Z. H. Fawwaz, Sholiq",
+        url: "https://is.its.ac.id/pubs/oajis/index.php/home/detail/2009/Implementasi-Scrum-pada-Pengembangan-UIUX-untuk-E-Commerce-Persewaan-Barang-Kebutuhan-Event-Studi-Kasus-RENT2GO"
+      },
+      {
+        type: "JOURNAL ARTICLE",
+        year: "Jan 2025",
+        venue: "Jurnal Anestesi (Health & Environmental Science)",
+        title: "Telemedicine Sebagai Media Konsultasi Layanan Kesehatan Bagi Masyarakat di Wilayah Kepulauan",
+        authors: "Ian R. Tofure, Baringga Aurico De Erwada, Abdul M. Ukratalo",
+        url: "https://www.semanticscholar.org/paper/Telemedicine-Sebagai-Media-Konsultasi-Layanan-Bagi-Tofure-Erwada/b92cd02035a45d17e527deb69b01e0346cb33884"
+      },
+      {
+        type: "JOURNAL ARTICLE",
+        year: "Sep 2024",
+        venue: "Jurnal SINTAK (Business & Economics)",
+        title: "The Impact of Using Online Loans on the Consumptive Lifestyle of Students",
+        authors: "R. Farel Danendra Hendrawan Putra, M. Daffa Alvinoer Rahman, Baringga Aurico De Erwada, Nur Aini Rakhmawati",
+        url: "https://journal.iteba.ac.id/index.php/jurnalsintak/article/view/315"
+      }
+    ];
+
+    const CREDENTIALS = {
+      education: [
+        {
+          period: "2022 - 2026",
+          title: "Institut Teknologi Sepuluh Nopember (ITS)",
+          subtitle: { en: "Bachelor of Computer Science (S1) in Information Systems", id: "S1 Sistem Informasi (S.Kom)" },
+          meta: "GPA 3.51 / 4.00 · 145 Credits · Surabaya, East Java",
+          notes: {
+            en: [
+              "Full Scholarship Awardee: Program Beasiswa Santri Berprestasi (PBSB) funded by Kementerian Agama RI & LPDP (2022 - 2026).",
+              "Software & Data Coursework: Software Requirements Engineering (A), Emerging Technologies (A), Data & Diagnostic Analytics (A), Database Systems (AB), Database Administration (AB), Software Design & Development (AB), Systems Development & Operations (AB), IS Capstone (AB), Data Lakehouse (AB), Computer Network Design (AB), Information Asset Protection (AB).",
+              "Business & ERP Coursework: Technopreneurship (A), Customer Relationship Management / CRM (A), Business Process Management / BPMN (A), Agile Project Management (AB), Supply Chain Management / SCOR (AB), Enterprise Systems SAP S/4HANA (AB)."
+            ],
+            id: [
+              "Penerima Beasiswa Penuh: Program Beasiswa Santri Berprestasi (PBSB) didanai oleh Kementerian Agama RI & LPDP (2022 - 2026).",
+              "Mata Kuliah Teknis & Data: Rekayasa Kebutuhan Perangkat Lunak (A), Aplikasi Teknologi & Transformasi Digital (A), Analitika Data & Diagnostik (A), Sistem Basis Data (AB), Administrasi Basis Data (AB), Perancangan & Pengembangan Perangkat Lunak (AB), Pengembangan Sistem & Operasi (AB), IS Capstone (AB), Data Lakehouse (AB), Jaringan Komputer (AB), Perlindungan Aset Informasi (AB).",
+              "Mata Kuliah Bisnis & ERP: Kewirausahaan Berbasis Teknologi (A), Manajemen Hubungan Pelanggan / CRM (A), Manajemen Proses Bisnis / BPMN (A), Manajemen Proyek Tangkas / Agile (AB), Manajemen Rantai Pasok / SCOR (AB), Sistem Enterprise SAP S/4HANA (AB)."
+            ]
+          }
+        },
+        {
+          period: "2019 - 2022",
+          title: "SMA Darul Ulum 1 Unggulan BPP-Teknologi",
+          subtitle: { en: "Natural Sciences (IPA)", id: "Jurusan IPA" },
+          meta: "School Exam Average: 92.28 · Jombang, East Java",
+          notes: {
+            en: [
+              "National Writer at Gerakan Sekolah Menulis Buku (GSMB) 2022.",
+              "Gold Medal in Geography and Silver Medal in Economics at Kompetisi Sains Madrasah (KSM) 2021.",
+              "Served as Student Council (OSIS) Treasurer managing school event budgets."
+            ],
+            id: [
+              "Penulis Nasional Gerakan Sekolah Menulis Buku (GSMB) 2022.",
+              "Medali Emas (Geografi) dan Medali Perak (Ekonomi) pada Kompetisi Sains Madrasah (KSM) 2021.",
+              "Bendahara OSIS yang mengelola pencatatan dan anggaran kegiatan sekolah."
+            ]
+          }
+        }
+      ],
+      certifications: [
+        {
+          period: "Feb - May 2025",
+          title: "Cisco DevNet Associate (Course Completion)",
+          subtitle: { en: "Cisco Networking Academy", id: "Cisco Networking Academy" },
+          meta: "Software Development · REST APIs · Network Automation",
+          notes: {
+            en: ["Hands-on labs in software development environments, RESTful APIs over HTTPS, Git workflows, CI/CD fundamentals, network automation, and secure data exchange."],
+            id: ["Praktik lingkungan pengembangan perangkat lunak, integrasi RESTful API melalui HTTPS, alur kerja Git, dasar CI/CD, otomasi jaringan, dan pertukaran data aman."]
+          }
+        },
+        {
+          period: "Feb - Mar 2025",
+          title: "Odoo V17 Functional & Implementation Training",
+          subtitle: { en: "PT RMDOO Teknologi Indonesia", id: "PT RMDOO Teknologi Indonesia" },
+          meta: "ERP Workflows · Procurement · Inventory · Sales · Invoicing · Project",
+          notes: {
+            en: ["End-to-end enterprise configuration covering Procurement, Inventory Control, Sales Order Processing, Invoicing, and Project Operations."],
+            id: ["Konfigurasi alur sistem enterprise mencakup Procurement, Inventory Control, Sales Order Processing, Invoicing, dan Project Operations."]
+          }
+        },
+        {
+          period: "May - Jul 2024",
+          title: "SAP S/4HANA with Global Bike Inc. (GBI 4.2)",
+          subtitle: { en: "SAP University Alliances", id: "SAP University Alliances" },
+          meta: "Modules: MM · SD · PP",
+          notes: {
+            en: ["Direct system execution across Materials Management (MM), Sales & Distribution (SD), and Production Planning (PP) enterprise processes."],
+            id: ["Eksekusi langsung alur bisnis enterprise pada modul Materials Management (MM), Sales & Distribution (SD), dan Production Planning (PP)."]
+          }
+        }
+      ],
+      leadership: [
+        {
+          period: "Sep 2024 - Sep 2025",
+          title: "CSSMoRA ITS (Community of Santri Scholars)",
+          subtitle: { en: "Head of Human Resource Development (PSDM)", id: "Kepala Divisi Pengembangan Sumber Daya Manusia (PSDM)" },
+          meta: "160+ Active Scholars · OKR Governance",
+          notes: {
+            en: ["Directed full-year division initiatives, defined and evaluated Objectives and Key Results (OKRs), and managed timelines for 160+ scholarship recipients."],
+            id: ["Mengarahkan seluruh program kerja divisi, menetapkan serta mengevaluasi Objectives and Key Results (OKR), dan mengelola lini masa kegiatan bagi 160+ anggota."]
+          }
+        },
+        {
+          period: "Jul - Aug 2024",
+          title: "KKN Kebangsaan XII Universitas Pattimura",
+          subtitle: { en: "Village Coordinator, Desa Latu, Maluku", id: "Koordinator Desa Latu, Maluku" },
+          meta: "12 Cross-University Members · 10 Programs · Village Website",
+          notes: {
+            en: ["Led a 12-member cross-university team executing 10 community empowerment programs, built the official village website, coordinated with local government, and delivered final handover documentation."],
+            id: ["Memimpin tim lintas universitas (12 anggota) mengeksekusi 10 program kerja, membangun website resmi desa, berkoordinasi dengan pemerintah desa/kecamatan, hingga serah terima dokumen akhir."]
+          }
+        },
+        {
+          period: "2023 - 2024",
+          title: "Information Systems Expo (ISE!) ITS",
+          subtitle: { en: "PR Staff (2023) & Accommodation Specialist (2024)", id: "Staf PR (2023) & Staf Ahli Accommodation & Facilitator (2024)" },
+          meta: "11 Corporate Sponsors · 3 Event Partners · 30+ Media Partners",
+          notes: {
+            en: ["Handled business communication and partnership support with 11 national sponsors (PLN Nusantara Power, Bank Mandiri, Pelindo, PT Astra Honda Motor, SIG, KAI Commuter, Alfagift, Kompas), 3 event partners (Hacktiv8, Jobhun, Petrokimia Gresik), and 30+ national media partners."],
+            id: ["Menjalin komunikasi bisnis dan kemitraan strategis bersama 11 sponsor korporasi (PLN Nusantara Power, Bank Mandiri, Pelindo, PT Astra Honda Motor, SIG, KAI Commuter, Alfagift, Kompas), 3 event partner (Hacktiv8, Jobhun, Petrokimia Gresik), serta 30+ media partner nasional."]
+          }
+        },
+        {
+          period: "Aug 2023 - Sep 2024",
+          title: "BEM ITS (Student Executive Board)",
+          subtitle: { en: "Project Lead, Gerakan ITS Mengajar 2024", id: "Ketua Pelaksana Gerakan ITS Mengajar 2024" },
+          meta: "SOP Design · Milestone Delivery · External Partners",
+          notes: {
+            en: ["Authored Standard Operating Procedures (SOPs), governed project milestones, coordinated internal committees and external school partners, and reported outcomes to the Social Affairs Ministry."],
+            id: ["Menyusun Standard Operating Procedure (SOP), mengelola lini masa milestone, mengoordinasikan tim internal serta mitra sekolah, dan melaporkan kinerja kepada Menteri Sosial Masyarakat."]
+          }
+        }
+      ],
+      honors: [
+        {
+          period: "2026",
+          title: "Computer Program Copyright (HAKI)",
+          subtitle: { en: "Directorate General of Intellectual Property, Kemenkumham RI", id: "Direktorat Jenderal Kekayaan Intelektual, Kemenkumham RI" },
+          meta: "Registered Co-Creator",
+          notes: {
+            en: ["Officially certified for the System Dynamics Simulation Model for Marketing & Supply Chain Evaluation (PT Multi Colour Indah Indonesia)."],
+            id: ["Tersertifikasi resmi atas karya Model Simulasi Sistem Dinamik untuk Evaluasi Strategi Pemasaran dan Rantai Pasok."]
+          }
+        },
+        {
+          period: "2024",
+          title: "1st Place, Al-Qur'an Application Design (MTQ ITS)",
+          subtitle: { en: "Institut Teknologi Sepuluh Nopember", id: "Institut Teknologi Sepuluh Nopember" },
+          meta: "Gamified Mobile Education Prototype: TaqwaTales",
+          notes: {
+            en: ["Designed TaqwaTales, a gamified mobile educational application prototype focused on accessible interactive learning."],
+            id: ["Merancang prototipe aplikasi edukasi mobile berbasis gamifikasi bernama TaqwaTales."]
+          }
+        },
+        {
+          period: "2023",
+          title: "2nd Place, ICT Business Application (ISCOM)",
+          subtitle: { en: "Information Systems Competition", id: "Information Systems Competition (ISCOM)" },
+          meta: "Employee Mental Health App Concept: MindCare",
+          notes: {
+            en: ["Developed the business model and digital product concept for MindCare, a workplace mental health application."],
+            id: ["Menyusun konsep bisnis dan rancangan produk aplikasi kesehatan mental karyawan bernama MindCare."]
+          }
+        },
+        {
+          period: "2022 - 2026",
+          title: "National PBSB Full Scholarship Awardee",
+          subtitle: { en: "Kementerian Agama RI & LPDP", id: "Kementerian Agama RI & LPDP" },
+          meta: "Competitive National Full Tuition & Living Scholarship",
+          notes: {
+            en: ["Awarded full undergraduate funding through the competitive national Program Beasiswa Santri Berprestasi."],
+            id: ["Penerima beasiswa penuh kompetitif tingkat nasional selama masa studi S1 di ITS."]
+          }
+        }
+      ]
+    };
+
+    const TOPICS = [
+      { id: "Full-Time Role", en: "Full-Time Role", idLabel: "Peluang Kerja Full-Time" },
+      { id: "Web / App Build", en: "Web / App Build", idLabel: "Pembuatan Web / Aplikasi" },
+      { id: "ERP / Odoo Consulting", en: "ERP / Odoo", idLabel: "Implementasi ERP / Odoo" },
+      { id: "Product & Data", en: "Product & Data", idLabel: "Produk & Analitik Data" },
+      { id: "Research / Academic", en: "Research / Academic", idLabel: "Riset / Kolaborasi" }
+    ];
+
+    // App State
+    const state = {
+      lang: "en",
+      theme: "light",
+      lens: "all",
+      activeSkill: null,
+      activeExp: "myrobin",
+      projectCategory: "all",
+      projectSearch: "",
+      projectView: "grid",
+      activeCredTab: "education",
+      activeTopic: "Full-Time Role",
+      openProjectId: null
+    };
+
+    // Safe localStorage helpers
+    function loadPref(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function savePref(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function loc(obj) {
+      if (typeof obj === "string") return obj;
+      return obj[state.lang] || obj.en;
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Copy helper with execCommand fallback
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Live Jakarta Clock (UTC+7)
+    function updateClock() {
+      const el = document.getElementById("live-clock");
+      if (!el) return;
+      try {
+        const now = new Date();
+        const str = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(now);
+        el.textContent = str + " WIB";
+      } catch (e) {
+        el.textContent = "UTC+7";
+      }
+    }
+
+    // Apply Theme
+    function applyTheme() {
+      const root = document.documentElement;
+      const sun = document.getElementById("icon-sun");
+      const moon = document.getElementById("icon-moon");
+      if (state.theme === "dark") {
+        root.classList.add("dark");
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        root.classList.remove("dark");
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
+    }
+
+    // Apply Static Translations
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      const langBtn = document.getElementById("lang-toggle");
+      langBtn.textContent = state.lang === "en" ? "EN / id" : "en / ID";
+    }
+
+    // Render Focus Lens
+    function renderLens() {
+      const lensObj = LENS_SUMMARIES[state.lens];
+      document.getElementById("lens-active-tag").textContent = lensObj.tag;
+      document.getElementById("lens-summary").textContent = loc(lensObj);
+      document.querySelectorAll(".lens-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lens") === state.lens;
+        if (active) {
+          btn.style.backgroundColor = "var(--ink)";
+          btn.style.color = "var(--bg)";
+          btn.style.borderColor = "var(--ink)";
+        } else {
+          btn.style.backgroundColor = "var(--surface)";
+          btn.style.color = "var(--ink-muted)";
+          btn.style.borderColor = "var(--line)";
+        }
+      });
+    }
+
+    // Render Capability Pillars
+    function renderPillars() {
+      const grid = document.getElementById("pillars-grid");
+      grid.innerHTML = PILLARS.map((p) => {
+        const isFocused = state.lens !== "all" && state.lens === p.id;
+        const isDimmed = state.lens !== "all" && state.lens !== p.id;
+        return `
+          <div class="pillar-card bg-surface border border-hairline rounded-lg p-6 ${isFocused ? "pillar-focused" : ""} ${isDimmed ? "pillar-dimmed" : ""}">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <span class="font-mono-tech text-xs text-accent font-semibold">${p.num}</span>
+              <span class="font-mono-tech text-[10px] uppercase tracking-widest text-faint">${p.skills.length} SKILLS</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2">${loc(p.title)}</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">${loc(p.desc)}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.skills.map((s) => `
+                <button type="button" data-skill="${s}" class="skill-chip px-2.5 py-1 rounded border border-hairline bg-canvas hover:border-ink font-mono-tech text-[11px] text-ink ${state.activeSkill === s ? "active" : ""}">
+                  ${s}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".skill-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sk = btn.getAttribute("data-skill");
+          state.activeSkill = state.activeSkill === sk ? null : sk;
+          renderPillars();
+          renderSkillTrace();
+        });
+      });
+    }
+
+    // Render Skill Evidence Trace
+    function renderSkillTrace() {
+      const box = document.getElementById("skill-trace-box");
+      if (!state.activeSkill) {
+        box.classList.add("hidden");
+        return;
+      }
+      const q = state.activeSkill.toLowerCase();
+      const matchedExps = EXPERIENCES.filter((e) =>
+        e.tags.some((tg) => tg.toLowerCase().includes(q) || q.includes(tg.toLowerCase())) ||
+        e.summary.en.toLowerCase().includes(q)
+      );
+      const matchedProjs = PROJECTS.filter((p) =>
+        p.stack.some((st) => st.toLowerCase().includes(q) || q.includes(st.toLowerCase())) ||
+        p.summary.en.toLowerCase().includes(q)
+      );
+
+      document.getElementById("trace-skill-name").textContent = state.activeSkill;
+      const resEl = document.getElementById("trace-results");
+      const items = [];
+      matchedExps.forEach((e) => {
+        items.push(`
+          <button type="button" data-jump-exp="${e.id}" class="text-left p-3.5 rounded-md border border-hairline bg-canvas hover:border-ink transition-colors">
+            <div class="font-mono-tech text-[10px] uppercase text-accent mb-1">EXPERIENCE · ${loc(e.period)}</div>
+            <div class="font-semibold text-sm text-ink">${e.org}</div>
+            <div class="text-xs text-muted mt-0.5">${loc(e.role)}</div>
+          </button>
+        `);
+      });
+      matchedProjs.forEach((p) => {
+        items.push(`
+          <button type="button" data-open-proj="${p.id}" class="text-left p-3.5 rounded-md border border-hairline bg-canvas hover:border-ink transition-colors">
+            <div class="font-mono-tech text-[10px] uppercase text-forest mb-1">${p.code} · ${p.year}</div>
+            <div class="font-semibold text-sm text-ink">${p.title}</div>
+            <div class="text-xs text-muted mt-0.5">${loc(p.subtitle)}</div>
+          </button>
+        `);
+      });
+
+      if (items.length === 0) {
+        items.push(`
+          <div class="p-3.5 rounded-md border border-hairline bg-canvas text-xs text-muted col-span-full">
+            Applied across ITS coursework, professional certifications, and hands-on technical delivery.
+          </div>
+        `);
+      }
+
+      resEl.innerHTML = items.join("");
+      box.classList.remove("hidden");
+
+      resEl.querySelectorAll("[data-jump-exp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeExp = btn.getAttribute("data-jump-exp");
+          renderExperience();
+          document.getElementById("experience").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      resEl.querySelectorAll("[data-open-proj]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectDrawer(btn.getAttribute("data-open-proj")));
+      });
+    }
+
+    // Render Experience Master-Detail
+    function renderExperience() {
+      const rail = document.getElementById("exp-rail");
+      const detail = document.getElementById("exp-detail");
+
+      rail.innerHTML = EXPERIENCES.map((e, idx) => {
+        const active = e.id === state.activeExp;
+        return `
+          <button type="button" data-exp-id="${e.id}" class="w-full text-left p-4 sm:p-5 rounded-lg border transition-all ${active ? "bg-surface border-ink shadow-sm" : "bg-transparent border-hairline hover:bg-surface/70 hover:border-strong"}">
+            <div class="flex items-center justify-between gap-2 mb-1.5 font-mono-tech text-[11px]">
+              <span class="${active ? "text-accent font-semibold" : "text-faint"}">0${idx + 1} · ${loc(e.period)}</span>
+              ${active ? '<span class="text-accent">ACTIVE →</span>' : ""}
+            </div>
+            <div class="font-display font-bold text-base sm:text-lg text-ink">${e.org}</div>
+            <div class="text-xs sm:text-sm text-muted mt-0.5">${loc(e.role)}</div>
+            <div class="font-mono-tech text-[11px] text-faint mt-2">${e.location}</div>
+          </button>
+        `;
+      }).join("");
+
+      rail.querySelectorAll("[data-exp-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeExp = btn.getAttribute("data-exp-id");
+          renderExperience();
+        });
+      });
+
+      const cur = EXPERIENCES.find((e) => e.id === state.activeExp) || EXPERIENCES[0];
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-hairline">
+          <div>
+            <div class="font-mono-tech text-xs text-accent uppercase tracking-wider mb-1">${cur.program}</div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink">${cur.org}</h3>
+            <div class="text-sm sm:text-base font-medium text-muted mt-1">${loc(cur.role)}</div>
+          </div>
+          <div class="text-left sm:text-right font-mono-tech text-xs text-faint">
+            <div>${loc(cur.period)}</div>
+            <div class="mt-0.5">${cur.location}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 my-6">
+          ${cur.metrics.map((m) => `
+            <div class="p-3 sm:p-4 rounded-md bg-surface-alt/70 border border-hairline">
+              <div class="font-display font-bold text-lg sm:text-2xl text-ink">${m.val}</div>
+              <div class="font-mono-tech text-[10px] uppercase tracking-wider text-faint mt-0.5">${loc(m.label)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">${loc(cur.summary)}</p>
+
+        <ul class="space-y-3 mb-6">
+          ${loc(cur.bullets).map((b) => `
+            <li class="flex items-start gap-3 text-sm text-ink leading-relaxed">
+              <span class="font-mono-tech text-accent mt-0.5 shrink-0">→</span>
+              <span>${b}</span>
+            </li>
+          `).join("")}
+        </ul>
+
+        <div class="pt-4 border-t border-hairline flex flex-wrap gap-1.5">
+          ${cur.tags.map((tg) => `<span class="px-2.5 py-1 rounded bg-surface-alt font-mono-tech text-[11px] text-muted">${tg}</span>`).join("")}
+        </div>
+      `;
+    }
+
+    // Render Projects
+    function renderProjectFilters() {
+      const cats = [
+        { id: "all", en: "All (10)", idLabel: "Semua (10)" },
+        { id: "web", en: "Web & Full-Stack", idLabel: "Web & Full-Stack" },
+        { id: "mobile", en: "Mobile & AI", idLabel: "Mobile & AI" },
+        { id: "product", en: "Product & Business", idLabel: "Produk & Bisnis" },
+        { id: "ux", en: "Simulation & UX", idLabel: "Simulasi & UX" }
+      ];
+      const el = document.getElementById("project-filters");
+      el.innerHTML = cats.map((c) => {
+        const active = state.projectCategory === c.id;
+        return `
+          <button type="button" data-cat="${c.id}" class="px-3.5 py-1.5 rounded-md border text-xs font-medium transition-colors" style="${active ? "background-color: var(--ink); color: var(--bg); border-color: var(--ink);" : "background-color: var(--surface); color: var(--ink-muted); border-color: var(--line);"}">
+            ${state.lang === "en" ? c.en : c.idLabel}
+          </button>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.projectCategory = btn.getAttribute("data-cat");
+          renderProjectFilters();
+          renderProjects();
+        });
+      });
+
+      const gBtn = document.getElementById("view-grid-btn");
+      const lBtn = document.getElementById("view-list-btn");
+      if (state.projectView === "grid") {
+        gBtn.style.backgroundColor = "var(--ink)";
+        gBtn.style.color = "var(--bg)";
+        lBtn.style.backgroundColor = "transparent";
+        lBtn.style.color = "var(--ink-muted)";
+      } else {
+        lBtn.style.backgroundColor = "var(--ink)";
+        lBtn.style.color = "var(--bg)";
+        gBtn.style.backgroundColor = "transparent";
+        gBtn.style.color = "var(--ink-muted)";
+      }
+    }
+
+    function getFilteredProjects() {
+      const q = state.projectSearch.trim().toLowerCase();
+      return PROJECTS.filter((p) => {
+        const catOk = state.projectCategory === "all" || p.category === state.projectCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = [
+          p.title, p.subtitle.en, p.subtitle.id, p.summary.en, p.summary.id,
+          p.context.en, p.year, ...p.stack, ...p.metrics
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderProjects() {
+      const list = getFilteredProjects();
+      document.getElementById("project-count").textContent = `${list.length} / ${PROJECTS.length} ITEMS`;
+      const container = document.getElementById("projects-container");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center rounded-lg border border-hairline bg-surface text-sm text-muted">${t("no_projects")}</div>`;
+        return;
+      }
+
+      if (state.projectView === "grid") {
+        container.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+        container.innerHTML = list.map((p) => `
+          <article class="project-card bg-surface border border-hairline rounded-lg p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono-tech text-[11px] mb-3">
+                <span class="text-accent font-semibold">${p.code} · ${loc(p.categoryLabel)}</span>
+                <span class="text-faint">${p.year}</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink leading-snug">${p.title}</h3>
+              <div class="text-xs font-medium text-muted mt-1 mb-3">${loc(p.subtitle)}</div>
+              <p class="text-sm text-muted leading-relaxed mb-4">${loc(p.summary)}</p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${p.metrics.map((m) => `<span class="px-2 py-0.5 rounded bg-surface-alt font-mono-tech text-[10px] text-ink">${m}</span>`).join("")}
+              </div>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between gap-2">
+              <button type="button" data-open-case="${p.id}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-accent transition-colors">
+                <span>${t("view_case")}</span>
+                <span>→</span>
+              </button>
+              <div class="flex items-center gap-2.5 font-mono-tech text-[11px]">
+                ${p.links.map((lk) => `
+                  <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="text-faint hover:text-accent transition-colors">
+                    ${lk.label === "live" ? "LIVE ↗" : lk.label === "repo" ? "CODE ↗" : "PAPER ↗"}
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          </article>
+        `).join("");
+      } else {
+        container.className = "divide-y divide-hairline border border-hairline rounded-lg bg-surface overflow-hidden";
+        container.innerHTML = list.map((p) => `
+          <div class="p-4 sm:p-5 hover:bg-surface-alt/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-start gap-4 min-w-0">
+              <span class="font-mono-tech text-xs text-accent pt-1 shrink-0">${p.code}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-lg text-ink">${p.title}</h3>
+                  <span class="font-mono-tech text-[11px] text-faint">${p.year}</span>
+                </div>
+                <p class="text-sm text-muted mt-0.5">${loc(p.subtitle)} · ${loc(p.context)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="hidden xl:flex gap-1.5">
+                ${p.stack.slice(0, 3).map((s) => `<span class="px-2 py-0.5 rounded bg-surface-alt font-mono-tech text-[10px] text-muted">${s}</span>`).join("")}
+              </div>
+              <button type="button" data-open-case="${p.id}" class="px-3 py-1.5 rounded border border-hairline hover:border-ink text-xs font-semibold text-ink transition-colors">
+                ${t("view_case")} →
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      container.querySelectorAll("[data-open-case]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectDrawer(btn.getAttribute("data-open-case")));
+      });
+    }
+
+    // Project Drawer
+    function openProjectDrawer(id) {
+      const p = PROJECTS.find((x) => x.id === id);
+      if (!p) return;
+      state.openProjectId = id;
+      document.getElementById("drawer-meta").textContent = `${p.code} · ${loc(p.categoryLabel)} · ${p.year}`;
+      document.getElementById("drawer-body").innerHTML = `
+        <div>
+          <h2 id="drawer-title" class="font-display font-bold text-3xl text-ink leading-tight">${p.title}</h2>
+          <p class="text-base text-muted mt-1">${loc(p.subtitle)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-surface border border-hairline text-xs">
+          <div>
+            <div class="font-mono-tech text-[10px] uppercase text-faint">CONTEXT</div>
+            <div class="font-medium text-ink mt-0.5">${loc(p.context)}</div>
+          </div>
+          <div>
+            <div class="font-mono-tech text-[10px] uppercase text-faint">MY ROLE</div>
+            <div class="font-medium text-ink mt-0.5">${loc(p.role)}</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          ${p.metrics.map((m) => `<span class="px-3 py-1 rounded-md bg-accent-soft text-accent font-mono-tech text-xs font-medium">${m}</span>`).join("")}
+        </div>
+
+        <div>
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-faint mb-3">${state.lang === "en" ? "Overview & Architecture" : "Ringkasan & Implementasi"}</h3>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">${loc(p.summary)}</p>
+          <ul class="space-y-3">
+            ${loc(p.details).map((d) => `
+              <li class="flex items-start gap-3 text-sm text-ink leading-relaxed">
+                <span class="font-mono-tech text-accent mt-0.5 shrink-0">→</span>
+                <span>${d}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-mono-tech text-xs uppercase tracking-widest text-faint mb-2.5">${state.lang === "en" ? "Tools & Methodology" : "Teknologi & Metode"}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.stack.map((s) => `<span class="px-2.5 py-1 rounded border border-hairline bg-surface font-mono-tech text-xs text-ink">${s}</span>`).join("")}
+          </div>
+        </div>
+
+        ${p.links.length > 0 ? `
+          <div class="pt-4 border-t border-hairline flex flex-wrap gap-3">
+            ${p.links.map((lk) => `
+              <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-semibold transition-opacity hover:opacity-90" style="background-color: var(--ink); color: var(--bg);">
+                <span>${lk.label === "live" ? t("live_demo") : lk.label === "repo" ? t("source_code") : t("read_paper")}</span>
+                <span>↗</span>
+              </a>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+      document.getElementById("project-drawer").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectDrawer() {
+      state.openProjectId = null;
+      document.getElementById("project-drawer").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Render Publications
+    function renderPublications() {
+      const el = document.getElementById("publications-list");
+      el.innerHTML = PUBLICATIONS.map((pub, idx) => `
+        <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-surface-alt/35 transition-colors">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-accent-soft text-accent font-semibold">${pub.type}</span>
+              <span class="text-faint">${pub.year}</span>
+              <span class="text-faint">·</span>
+              <span class="text-muted">${pub.venue}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink leading-snug">${pub.title}</h3>
+            <p class="text-xs sm:text-sm text-muted">${pub.authors}</p>
+          </div>
+          <div class="shrink-0">
+            ${pub.url ? `
+              <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-hairline hover:border-ink font-mono-tech text-xs text-ink transition-colors">
+                <span>${t("read_paper")}</span>
+                <span>↗</span>
+              </a>
+            ` : `
+              <span class="inline-flex items-center px-3 py-1.5 rounded-md bg-forest-soft text-forest font-mono-tech text-xs font-medium">DJKI CERTIFIED</span>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Render Credentials Tabs & Content
+    function renderCredentials() {
+      const tabDefs = [
+        { id: "education", en: "Education", idLabel: "Pendidikan" },
+        { id: "certifications", en: "Certifications", idLabel: "Pelatihan" },
+        { id: "leadership", en: "Leadership", idLabel: "Organisasi" },
+        { id: "honors", en: "Honors", idLabel: "Penghargaan" }
+      ];
+      const tabsEl = document.getElementById("cred-tabs");
+      tabsEl.innerHTML = tabDefs.map((tb) => {
+        const active = state.activeCredTab === tb.id;
+        return `
+          <button type="button" data-cred-tab="${tb.id}" class="px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors" style="${active ? "background-color: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06);" : "color: var(--ink-muted);"}">
+            ${state.lang === "en" ? tb.en : tb.idLabel}
+          </button>
+        `;
+      }).join("");
+
+      tabsEl.querySelectorAll("[data-cred-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeCredTab = btn.getAttribute("data-cred-tab");
+          renderCredentials();
+        });
+      });
+
+      const items = CREDENTIALS[state.activeCredTab] || [];
+      const contentEl = document.getElementById("cred-content");
+      contentEl.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${items.map((item) => `
+            <div class="bg-surface border border-hairline rounded-lg p-6">
+              <div class="font-mono-tech text-xs text-accent mb-2">${item.period}</div>
+              <h3 class="font-display font-bold text-xl text-ink">${item.title}</h3>
+              <div class="text-sm font-medium text-muted mt-0.5">${loc(item.subtitle)}</div>
+              <div class="font-mono-tech text-[11px] text-faint mt-2 pb-4 border-b border-hairline">${item.meta}</div>
+              <ul class="mt-4 space-y-2.5">
+                ${loc(item.notes).map((n) => `
+                  <li class="flex items-start gap-2.5 text-sm text-muted leading-relaxed">
+                    <span class="font-mono-tech text-accent mt-0.5 shrink-0">·</span>
+                    <span>${n}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // Render Topic Chips
+    function renderTopicChips() {
+      const el = document.getElementById("topic-chips");
+      el.innerHTML = TOPICS.map((tp) => {
+        const active = state.activeTopic === tp.id;
+        return `
+          <button type="button" data-topic="${tp.id}" class="px-3 py-1.5 rounded-md border text-xs font-medium transition-colors" style="${active ? "background-color: var(--ink); color: var(--bg); border-color: var(--ink);" : "background-color: var(--bg); color: var(--ink-muted); border-color: var(--line);"}">
+            ${state.lang === "en" ? tp.en : tp.idLabel}
+          </button>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTopic = btn.getAttribute("data-topic");
+          renderTopicChips();
+        });
+      });
+    }
+
+    // Command Palette
+    function getCommandItems() {
+      const base = [
+        { group: "NAVIGATE", label: "01 / Capabilities & Skills", action: () => jumpTo("#disciplines") },
+        { group: "NAVIGATE", label: "02 / Career Experience", action: () => jumpTo("#experience") },
+        { group: "NAVIGATE", label: "03 / 10 Projects Archive", action: () => jumpTo("#projects") },
+        { group: "NAVIGATE", label: "04 / Publications & HAKI", action: () => jumpTo("#research") },
+        { group: "NAVIGATE", label: "05 / Education & Credentials", action: () => jumpTo("#credentials") },
+        { group: "NAVIGATE", label: "06 / Contact & Dispatch", action: () => jumpTo("#contact") },
+        { group: "ACTION", label: "Copy Email (baringgaau@gmail.com)", action: () => copyText("baringgaau@gmail.com", t("copied_email")) },
+        { group: "ACTION", label: "Copy Phone (+62 858-5078-7836)", action: () => copyText("+62 858-5078-7836", t("copied_phone")) },
+        { group: "PREFERENCE", label: "Toggle Language (EN / ID)", action: () => toggleLanguage() },
+        { group: "PREFERENCE", label: "Toggle Dark / Light Theme", action: () => toggleTheme() }
+      ];
+      PROJECTS.forEach((p) => {
+        base.push({
+          group: "PROJECT",
+          label: `${p.code}: ${p.title} (${p.year})`,
+          action: () => openProjectDrawer(p.id)
+        });
+      });
+      return base;
+    }
+
+    function jumpTo(selector) {
+      const target = document.querySelector(selector);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderCmdResults(query = "") {
+      const q = query.trim().toLowerCase();
+      const items = getCommandItems().filter((it) => !q || it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q));
+      const el = document.getElementById("cmd-results");
+      if (items.length === 0) {
+        el.innerHTML = `<div class="p-4 text-center text-xs text-faint font-mono-tech">No matching command.</div>`;
+        return;
+      }
+      el.innerHTML = items.slice(0, 10).map((it, idx) => `
+        <button type="button" data-cmd-idx="${idx}" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-md hover:bg-surface-alt text-left transition-colors">
+          <span class="text-sm text-ink">${it.label}</span>
+          <span class="font-mono-tech text-[10px] text-faint">${it.group}</span>
+        </button>
+      `).join("");
+
+      el.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-cmd-idx"), 10);
+          closeCmdPalette();
+          items[idx].action();
+        });
+      });
+    }
+
+    function openCmdPalette() {
+      const modal = document.getElementById("cmd-modal");
+      const input = document.getElementById("cmd-input");
+      modal.classList.add("open");
+      input.value = "";
+      renderCmdResults("");
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeCmdPalette() {
+      document.getElementById("cmd-modal").classList.remove("open");
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "en" ? "id" : "en";
+      savePref("baringga_lang", state.lang);
+      renderAll();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      savePref("baringga_theme", state.theme);
+      applyTheme();
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      renderLens();
+      renderPillars();
+      renderSkillTrace();
+      renderExperience();
+      renderProjectFilters();
+      renderProjects();
+      renderPublications();
+      renderCredentials();
+      renderTopicChips();
+      if (state.openProjectId) openProjectDrawer(state.openProjectId);
+    }
+
+    // Initialize
+    document.addEventListener("DOMContentLoaded", () => {
+      state.lang = loadPref("baringga_lang", "en");
+      state.theme = loadPref("baringga_theme", "light");
+      applyTheme();
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // Scroll progress & reveal observer
+      window.addEventListener("scroll", () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+        document.getElementById("scroll-progress").style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+
+      // Header controls
+      document.getElementById("lang-toggle").addEventListener("click", toggleLanguage);
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+      document.getElementById("cmd-open-btn").addEventListener("click", openCmdPalette);
+      document.getElementById("cmd-close").addEventListener("click", closeCmdPalette);
+      document.getElementById("cmd-input").addEventListener("input", (e) => renderCmdResults(e.target.value));
+      document.getElementById("cmd-modal").addEventListener("click", (e) => {
+        if (e.target.id === "cmd-modal") closeCmdPalette();
+      });
+
+      // Mobile menu
+      const mobBtn = document.getElementById("mobile-menu-btn");
+      const mobMenu = document.getElementById("mobile-menu");
+      mobBtn.addEventListener("click", () => mobMenu.classList.toggle("hidden"));
+      document.querySelectorAll(".mobile-nav-link").forEach((a) => {
+        a.addEventListener("click", () => mobMenu.classList.add("hidden"));
+      });
+
+      // Lens buttons
+      document.querySelectorAll(".lens-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lens = btn.getAttribute("data-lens");
+          renderLens();
+          renderPillars();
+        });
+      });
+
+      // Skill trace clear
+      document.getElementById("trace-clear-btn").addEventListener("click", () => {
+        state.activeSkill = null;
+        renderPillars();
+        renderSkillTrace();
+      });
+
+      // Project search & view toggle
+      document.getElementById("project-search").addEventListener("input", (e) => {
+        state.projectSearch = e.target.value;
+        renderProjects();
+      });
+      document.getElementById("view-grid-btn").addEventListener("click", () => {
+        state.projectView = "grid";
+        renderProjectFilters();
+        renderProjects();
+      });
+      document.getElementById("view-list-btn").addEventListener("click", () => {
+        state.projectView = "list";
+        renderProjectFilters();
+        renderProjects();
+      });
+
+      // Drawer close
+      document.getElementById("drawer-close").addEventListener("click", closeProjectDrawer);
+      document.getElementById("project-drawer").addEventListener("click", (e) => {
+        if (e.target.id === "project-drawer") closeProjectDrawer();
+      });
+
+      // Copy buttons
+      document.getElementById("hero-copy-email").addEventListener("click", () => copyText("baringgaau@gmail.com", t("copied_email")));
+      document.getElementById("copy-email-btn").addEventListener("click", () => copyText("baringgaau@gmail.com", t("copied_email")));
+      document.getElementById("copy-phone-btn").addEventListener("click", () => copyText("+62 858-5078-7836", t("copied_phone")));
+
+      // Inquiry form
+      document.getElementById("inquiry-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("inq-name").value.trim();
+        const org = document.getElementById("inq-org").value.trim();
+        const msg = document.getElementById("inq-msg").value.trim();
+        const subject = `[${state.activeTopic}] Inquiry from ${name}${org ? " (" + org + ")" : ""}`;
+        const body = `Hi Baringga,\n\n${msg}\n\nBest regards,\n${name}${org ? "\n" + org : ""}`;
+        window.location.href = `mailto:baringgaau@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast(state.lang === "en" ? "Opening email draft..." : "Membuka draf email...");
+      });
+
+      // Global shortcuts (Ctrl+K / Cmd+K / ESC)
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          const modal = document.getElementById("cmd-modal");
+          if (modal.classList.contains("open")) closeCmdPalette();
+          else openCmdPalette();
+        } else if (e.key === "Escape") {
+          closeProjectDrawer();
+          closeCmdPalette();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
